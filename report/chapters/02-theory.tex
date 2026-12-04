@@ -1,0 +1,90 @@
+\chapter{Cơ sở lý thuyết}
+\reportnote{TV3 viết; TV4 biên tập; TV1 đối chiếu quy ước ma trận và TV2 đối chiếu cài đặt.}{Mô hình Markov, ma trận Google, vector PageRank, hội tụ và hệ tuyến tính; mọi ký hiệu phải nhất quán với mã nguồn.}
+
+\section{Đồ thị và ma trận liên kết}
+\reportnote{TV3 viết; TV4 biên tập; TV1 kiểm tra quy ước $H[\text{target},\text{source}]$.}{Định nghĩa đồ thị, bậc ra, ma trận $H$ và cách biểu diễn nút treo.}
+Xét đồ thị có hướng $G=(V,E)$ gồm $n$ nút. Trong dự án, ma trận liên kết $H$
+được lưu theo quy ước
+\[
+  H_{ij} =
+  \begin{cases}
+    1/\deg^+(j), & \text{nếu có cạnh từ nút }j\text{ đến nút }i,\\
+    0, & \text{nếu không có cạnh từ }j\text{ đến }i,
+  \end{cases}
+\]
+trong đó $\deg^+(j)$ là bậc ra của nút $j$. Do đó, $H_{ij}$ nằm ở hàng đích,
+cột nguồn; mỗi cột ứng với nút không treo có tổng bằng $1$. Cột của nút treo
+(nút có bậc ra bằng $0$) là cột không.
+
+\section{Toán tử Google và nút treo}
+\reportnote{TV3 viết; TV4 biên tập; TV2 đối chiếu công thức với \texttt{google\_matvec}.}{Vector teleportation, hiệu chỉnh khối lượng nút treo, công thức toán tử và phép nhân dạng thưa.}
+Gọi $\mathbf{q}$ là vector sở thích teleportation, được chuẩn hóa để
+$\mathbf{1}^{T}\mathbf{q}=1$, và $\mathbf{z}$ là vector chỉ báo nút treo:
+$z_j=1$ nếu $j$ là nút treo, ngược lại $z_j=0$. Ma trận chuyển trạng thái đã
+hiệu chỉnh nút treo là
+\[
+  P = H + \mathbf{q}\mathbf{z}^{T}.
+\]
+Với hệ số damping $d\in[0,1)$, ma trận Google được viết
+\[
+  \mathcal{G}=dP+(1-d)\mathbf{q}\mathbf{1}^{T}.
+\]
+Với vector xác suất $\mathbf{x}$ có tổng bằng $1$, phép nhân có thể tính mà
+không cần dựng ma trận đặc:
+\[
+  \mathcal{G}\mathbf{x}
+  = dH\mathbf{x}
+    + \left(d\,\mathbf{z}^{T}\mathbf{x} + 1-d\right)\mathbf{q}.
+\]
+Trong cài đặt, nếu vector đầu vào chưa được giả định có tổng bằng $1$, số hạng
+teleportation được viết tổng quát là
+$\bigl(d\,\mathbf{z}^{T}\mathbf{x}+(1-d)\mathbf{1}^{T}\mathbf{x}\bigr)
+\mathbf{q}$. Các công thức này cho thấy khối lượng xác suất ở nút treo được
+phân phối lại theo $\mathbf{q}$.
+
+\section{Vector PageRank và phương pháp lũy thừa}
+\reportnote{TV3 viết; TV4 biên tập; TV2 đối chiếu tiêu chuẩn dừng với \texttt{power\_iteration}.}{Bài toán vector riêng, công thức lặp, tolerance và cận hậu nghiệm; phân biệt sai khác bước với sai số thật.}
+Vector PageRank $\boldsymbol{\pi}$ là vector xác suất dừng thỏa mãn
+\[
+  \mathcal{G}\boldsymbol{\pi}=\boldsymbol{\pi},
+  \qquad
+  \boldsymbol{\pi}\geq\mathbf{0},
+  \qquad
+  \mathbf{1}^{T}\boldsymbol{\pi}=1.
+\]
+Phương pháp lũy thừa bắt đầu từ một vector xác suất
+$\mathbf{x}^{(0)}$ và lần lượt tính
+\[
+  \mathbf{x}^{(k+1)}=\mathcal{G}\mathbf{x}^{(k)}.
+\]
+Trong dự án, tiêu chuẩn dừng được định nghĩa bằng sai khác chuẩn $L_1$ giữa hai
+bước liên tiếp:
+\[
+  \left\|\mathbf{x}^{(k+1)}-\mathbf{x}^{(k)}\right\|_1
+  \leq \varepsilon.
+\]
+Với $d<1$, phép lặp là co theo chuẩn $L_1$ với hệ số không lớn hơn $d$; do đó
+cận hậu nghiệm thường dùng là
+\[
+  \left\|\mathbf{x}^{(k)}-\boldsymbol{\pi}\right\|_1
+  \leq \frac{d}{1-d}
+  \left\|\mathbf{x}^{(k)}-\mathbf{x}^{(k-1)}\right\|_1.
+\]
+Vì vậy, sai khác giữa hai bước không đồng nhất với sai số thật, nhưng có thể
+dùng để suy ra một cận khi các giả thiết của mô hình được thỏa mãn.
+
+\section{Dạng hệ tuyến tính và trường hợp $d=1$}
+\reportnote{TV3 viết và biên tập với TV4.}{Dạng hệ tuyến tính có hiệu chỉnh nút treo và điều kiện hội tụ/chu kỳ khi $d=1$.}
+Khi $d<1$, phương trình điểm bất động tương đương hệ
+\[
+  (I-dP)\boldsymbol{\pi}=(1-d)\mathbf{q}.
+\]
+Nếu triển khai hệ tuyến tính bằng $H$ chưa hiệu chỉnh, cần đưa số hạng
+$\mathbf{q}\mathbf{z}^{T}$ vào ma trận; bỏ số hạng này sẽ làm thay đổi mô hình
+khi đồ thị có nút treo.
+
+Trường hợp $d=1$ không còn bước teleportation bảo đảm tính co. Nếu chuỗi Markov
+có lớp đóng tuần hoàn, phép lặp có thể không hội tụ về một phân phối dừng từ
+một trạng thái ban đầu bất kỳ. Vì thế, một vệt hữu hạn của chuẩn sai khác chỉ
+cho biết hành vi trong các bước đã quan sát, không tự nó chứng minh hội tụ
+hoặc không hội tụ.

@@ -1,0 +1,208 @@
+\chapter{Kết quả và thảo luận}
+\reportnote{TV4 tổng hợp và biên tập; các thành viên viết, xác nhận kết quả thuộc thí nghiệm mình phụ trách.}{Kết quả đo thực tế E1–E9, bảng/hình, diễn giải bám sát số liệu và giới hạn; không dùng số liệu dự kiến.}
+
+\section{Đối chiếu nghiệm trên đồ thị nhỏ (E1)}
+\reportnote{TV3 viết; TV4 biên tập.}{So sánh vector Power Iteration với eigen-reference, tolerance, sai số và phạm vi kiểm chứng.}
+E1 dùng đồ thị sáu nút, damping mặc định $d=0.85$, tolerance
+$10^{-12}$ và tối đa 2000 vòng lặp. Vector do Power Iteration và vector riêng
+trội tham chiếu khớp đến sai khác $L_1$ xấp xỉ
+$4.30\times10^{-13}$. Sai số tuyệt đối lớn nhất theo từng nút xấp xỉ
+$2.15\times10^{-13}$.
+
+\begin{table}[htbp]
+\centering
+\caption{PageRank theo hai phương pháp trên đồ thị sáu nút}
+\label{tab:e1}
+\begin{tabular}{ccc}
+\toprule
+Nút & Power Iteration & Eigen-reference\\
+\midrule
+0 & 0.072770 & 0.072770\\
+1 & 0.064584 & 0.064584\\
+2 & 0.092032 & 0.092032\\
+3 & 0.365326 & 0.365326\\
+4 & 0.344184 & 0.344184\\
+5 & 0.061105 & 0.061105\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Đây là kiểm tra trên một đồ thị nhỏ; nó xác nhận sự phù hợp giữa hai cách tính
+trong trường hợp được khảo sát, nhưng không thay thế kiểm thử trên nhiều cấu
+trúc đồ thị hoặc chứng minh độ chính xác cho mọi đầu vào.
+
+\section{Ảnh hưởng của damping đến hội tụ (E2)}
+\reportnote{TV3 viết; TV4 biên tập.}{Damping, số vòng lặp, sai khác cuối, hình hội tụ và giải thích xu hướng theo hệ số co.}
+Trên đồ thị preferential-attachment gồm 2000 nút (seed $7$), tolerance
+$10^{-8}$, số vòng lặp tăng từ 21 khi $d=0.5$ lên 72 khi $d=0.95$. Sai khác
+$L_1$ cuối cùng giữa hai bước đều không vượt quá tolerance.
+
+\begin{table}[htbp]
+\centering
+\caption{Số vòng lặp và sai khác bước cuối của E2}
+\label{tab:e2}
+\begin{tabular}{ccc}
+\toprule
+$d$ & Số vòng lặp & Sai khác $L_1$ cuối\\
+\midrule
+0.50 & 21 & $5.58\times10^{-9}$\\
+0.70 & 33 & $7.79\times10^{-9}$\\
+0.85 & 50 & $8.65\times10^{-9}$\\
+0.95 & 72 & $8.01\times10^{-9}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Xu hướng này phù hợp với hệ số co lý thuyết: khi $d$ tiến gần $1$, cận co yếu
+đi và phép lặp có thể cần nhiều bước hơn. Kết quả chỉ phản ánh đồ thị và
+tolerance cụ thể của thí nghiệm.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\textwidth]{results/figures/e2_convergence.png}
+\caption{Sai khác $L_1$ giữa các bước lặp trong E2}
+\label{fig:e2}
+\end{figure}
+
+\section{Dense và CSR (E3)}
+\reportnote{TV2 viết; TV4 biên tập.}{Kích thước đồ thị, bộ nhớ, thời gian, sai khác kết quả và tính công bằng của phép đo dense/CSR.}
+E3 thực hiện 10 bước trên các đồ thị preferential-attachment với seed $17$.
+Ở kích thước 1000 nút, ma trận dense chiếm 8\,000\,000 byte trong phép tính
+dung lượng của thí nghiệm, còn cấu trúc CSR chiếm 39\,896 byte. Sai khác
+$L_1$ giữa kết quả sau 10 bước xấp xỉ $4.79\times10^{-15}$. Ở cả ba kích
+thước, sai khác giữa hai kết quả đều rất nhỏ.
+
+\begin{table}[htbp]
+\centering
+\caption{Dung lượng và thời gian của phép đo dense/CSR E3}
+\label{tab:e3}
+\begin{tabular}{rrrrr}
+\toprule
+Nút & Cạnh & Dense (byte) & CSR (byte) & Sai khác $L_1$\\
+\midrule
+100 & 291 & 80\,000 & 3\,896 & $5.45\times10^{-16}$\\
+500 & 1\,491 & 2\,000\,000 & 19\,896 & $1.54\times10^{-15}$\\
+1\,000 & 2\,991 & 8\,000\,000 & 39\,896 & $4.79\times10^{-15}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Kết quả dung lượng thể hiện lợi thế lưu trữ của biểu diễn thưa trên các đồ
+thị này. Chưa nên diễn giải thời gian của E3 thành tỷ lệ tăng tốc ổn định vì
+mỗi kích thước chỉ có một lần đo và chi phí thiết lập của hai nhánh không
+hoàn toàn tương đương.
+
+\section{Các bộ giải hệ tuyến tính (E4)}
+\reportnote{TV4 viết và biên tập; TV3 rà soát diễn giải residual và nghiệm.}{Jacobi, Gauss--Seidel, GMRES; số bước, residual, thời gian và điều kiện đồ thị.}
+E4 giải hệ với $d=0.85$, tolerance $10^{-9}$ và tối đa 1000 vòng lặp. Cả hai
+đồ thị sinh trong thí nghiệm đều không có nút treo: mọi nút trong đồ thị PA
+được tạo với cạnh đi ra, còn mỗi nút Bow-tie có hai cạnh trong cụm. Vì vậy,
+trong các trường hợp này $H$ đã có tổng cột bằng $1$ và hệ
+$(I-dH)\mathbf{x}=(1-d)\mathbf{q}$ không cần thêm hiệu chỉnh nút treo.
+
+\begin{table}[htbp]
+\centering
+\caption{Kết quả các bộ giải trong E4}
+\label{tab:e4}
+\begin{tabular}{llrrr}
+\toprule
+Đồ thị & Bộ giải & Vòng lặp & Residual $L_1$ & Thời gian (giây)\\
+\midrule
+PA-2000 & Jacobi & 18 & $5.19\times10^{-10}$ & 0.001248\\
+PA-2000 & Gauss--Seidel & 14 & $2.44\times10^{-10}$ & 0.102575\\
+PA-2000 & GMRES & 17 & $6.69\times10^{-12}$ & 0.002016\\
+Bow-tie-800 & Jacobi & 116 & $9.74\times10^{-10}$ & 0.001893\\
+Bow-tie-800 & Gauss--Seidel & 4 & $7.07\times10^{-10}$ & 0.015322\\
+Bow-tie-800 & GMRES & 99 & $5.97\times10^{-11}$ & 0.008825\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Các residual được ghi nhận đều nhỏ hơn tolerance. Số vòng lặp không thể dùng
+riêng để xếp hạng thời gian chạy: mỗi phương pháp có chi phí mỗi vòng lặp
+khác nhau, và trong kết quả hiện tại Gauss--Seidel có thời gian đo lớn hơn
+trên cả hai đồ thị dù cần ít vòng lặp hơn Jacobi. Do mỗi trường hợp chỉ đo một
+lần, so sánh thời gian chỉ mang tính mô tả.
+
+\section{Độ chính xác số học (E5)}
+\reportnote{TV2 viết; TV4 biên tập.}{float32/float64, tổng xác suất, sai khác so với mốc, tolerance và giới hạn khi so sánh.}
+Trên đồ thị PA 2000 nút với seed $23$, vector \texttt{float32} có tổng xác suất
+$1.0000000084$ và sai khác $L_1$ so với kết quả \texttt{float64} xấp xỉ
+$1.58\times10^{-7}$. Hai lần chạy đều được báo hội tụ. Tuy nhiên, tiêu chuẩn
+dừng của \texttt{float32} là $10^{-7}$, trong khi \texttt{float64} dùng
+$10^{-12}$; số vòng lặp lần lượt là 37 và 61. Do tolerance không giống nhau,
+không thể quy số vòng lặp ít hơn trực tiếp cho tốc độ tính toán của kiểu dữ
+liệu. Nên chạy thêm thí nghiệm với tiêu chí sai số đầu ra tương đương và ghi
+thời gian nếu cần kết luận về hiệu năng.
+
+\section{Vệt lặp tại $d=1$ (E6)}
+\reportnote{TV1 viết; TV4 biên tập; TV3 rà soát giải thích tính chu kỳ.}{Đồ thị biên, nút treo, lớp đóng, vệt lặp $d=1$ và giới hạn của quan sát hữu hạn.}
+Tệp kết quả E6 lưu 20 bước với $d=1$. Tổng khối lượng xác suất ở các bước
+được ghi nhận xấp xỉ $1$, còn sai khác bước thứ 20 là khoảng $0.0437$. Đồ thị
+biên có lớp đóng gồm hai nút nối luân phiên; lớp này có chu kỳ 2. Vệt hữu hạn
+được dùng để minh họa hành vi trước khi kết luận về sự hội tụ; không dùng riêng
+giá trị sau 20 bước để khẳng định trạng thái giới hạn.
+
+\section{Khả năng mở rộng trên đồ thị tổng hợp (E7)}
+\reportnote{TV1 viết; TV4 biên tập.}{Kích thước, số cạnh, nút treo, CSR, vòng lặp, thời gian và seed.}
+E7 dùng đồ thị preferential-attachment seed $29$, một lần đo cho mỗi kích
+thước, tolerance $10^{-8}$ và tối đa 200 vòng lặp. Cả bốn trường hợp đều báo
+hội tụ. Từ 500 lên 50\,000 nút, số cạnh tăng từ 1\,491 lên 149\,991, dung
+lượng CSR ước tính tăng từ 19\,896 lên 1\,999\,896 byte; thời gian ghi nhận
+tăng từ khoảng $9.63\times10^{-4}$ lên $5.71\times10^{-2}$ giây.
+
+\begin{table}[htbp]
+\centering
+\caption{Kết quả mở rộng E7}
+\label{tab:e7}
+\begin{tabular}{rrrrr}
+\toprule
+Nút & Cạnh & CSR (byte) & Số vòng lặp & Thời gian (giây)\\
+\midrule
+500 & 1\,491 & 19\,896 & 37 & 0.000963\\
+2\,000 & 5\,991 & 79\,896 & 40 & 0.001617\\
+10\,000 & 29\,991 & 399\,896 & 45 & 0.007161\\
+50\,000 & 149\,991 & 1\,999\,896 & 49 & 0.057066\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Trong cấu hình sinh đồ thị này, số cạnh và dung lượng CSR tăng gần tuyến tính
+theo số nút. Thời gian chỉ là số đo đơn lẻ, phụ thuộc môi trường thực thi; cần
+lặp phép đo và ghi cấu hình máy trước khi dùng để khái quát hiệu năng.
+
+\section{Dữ liệu SNAP (E8)}
+\reportnote{TV1 viết; TV4 biên tập.}{Trạng thái từng bộ dữ liệu, nguồn, thống kê đồ thị và kết quả chạy; nêu rõ khi dữ liệu chưa có.}
+Tại lần chạy được ghi trong CSV, các tệp Wiki-Vote, web-Stanford,
+web-NotreDame và web-Google đều có trạng thái \texttt{not downloaded}. Vì
+vậy, E8 hiện xác nhận trạng thái sẵn có của dữ liệu cục bộ, chưa tạo ra thống
+kê mạng hay kết quả PageRank trên SNAP. Đây là giới hạn dữ liệu, không phải
+kết quả thuật toán.
+
+\section{Độ ổn định thứ hạng theo damping (E9)}
+\reportnote{TV4 viết và biên tập; TV3 xác nhận định nghĩa Spearman/Kendall/Top-k/$L_1$.}{Damping tham chiếu, các metric xếp hạng, sai khác xác suất và giới hạn tổng quát hóa.}
+E9 so sánh các vector trên đồ thị PA 2000 nút, seed $31$, với mốc
+$d=0.85$. Top-10 trùng khớp hoàn toàn ở cả bốn giá trị damping. Hệ số tương
+quan Spearman giữa thứ hạng và mốc dao động từ khoảng $0.99954$ đến gần $1$;
+khoảng cách $L_1$ lớn hơn khi damping xa giá trị tham chiếu.
+
+\begin{table}[htbp]
+\centering
+\caption{Độ ổn định thứ hạng theo damping trong E9}
+\label{tab:e9}
+\begin{tabular}{rrrr}
+\toprule
+$d$ & Spearman & Kendall & Khoảng cách $L_1$\\
+\midrule
+0.50 & 0.999543 & 0.989517 & 0.577348\\
+0.70 & 0.999888 & 0.995121 & 0.261758\\
+0.85 & 1.000000 & 1.000000 & $8.01\times10^{-10}$\\
+0.95 & 0.999948 & 0.997069 & 0.177636\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Kết quả gợi ý rằng thứ tự tương đối trên đồ thị tổng hợp này ít thay đổi theo
+các damping đã thử, trong khi giá trị xác suất có thể thay đổi đáng kể hơn.
+Kết luận không được suy rộng sang đồ thị khác; giá trị tại $d=0.85$ cũng không
+bằng tuyệt đối do tolerance của vector tham chiếu và vector so sánh khác nhau.

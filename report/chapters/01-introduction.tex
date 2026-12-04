@@ -1,0 +1,45 @@
+\chapter{Mở đầu}
+\reportnote{TV4 viết và biên tập.}{Lý do chọn đề tài, mục tiêu, phạm vi, đóng góp và bố cục báo cáo; thống nhất thuật ngữ với các chương sau.}
+
+\section{Đặt vấn đề}
+\reportnote{TV4 viết và biên tập.}{Bối cảnh xếp hạng đồ thị, vấn đề PageRank giải quyết và động cơ khảo sát phương pháp lũy thừa; dẫn nguồn đáng tin cậy.}
+Đồ thị có hướng là một mô hình tự nhiên cho mạng liên kết, trong đó mỗi cạnh
+biểu diễn một quan hệ định hướng giữa hai đối tượng. Một cách xếp hạng chỉ dựa
+trên số liên kết đi vào có thể bỏ qua mức độ quan trọng của các nút tạo ra
+những liên kết đó. PageRank khắc phục hạn chế này bằng cách xác định mức quan
+trọng lặp theo cấu trúc liên kết của toàn đồ thị \cite{page1999,brin1998}.
+
+Về mặt tính toán, PageRank có thể được biểu diễn thành bài toán tìm vector riêng
+trội của một ma trận chuyển trạng thái. Phương pháp lũy thừa phù hợp với cấu
+trúc này vì chỉ cần lặp phép nhân ma trận--vector. Tuy vậy, cách hiện thực
+không gian thưa, xử lý nút không có liên kết đi ra, tiêu chuẩn dừng và sai số
+số học đều ảnh hưởng đến tính đúng đắn cũng như chi phí tính toán.
+
+\section{Mục tiêu}
+\reportnote{TV4 viết và biên tập.}{Mục tiêu đo lường được, gắn trực tiếp với mô hình, cách cài đặt và các thí nghiệm E1–E9.}
+Báo cáo hướng đến các mục tiêu sau:
+\begin{itemize}
+  \item Trình bày mô hình Markov và công thức PageRank với quy ước ma trận nhất
+  quán với mã nguồn.
+  \item Hiện thực và kiểm tra phương pháp lũy thừa trên biểu diễn CSR, bao gồm
+  việc hiệu chỉnh khối lượng tại các nút treo.
+  \item Đối chiếu kết quả trên đồ thị nhỏ với nghiệm trị riêng tham chiếu và
+  khảo sát ảnh hưởng của damping, biểu diễn ma trận, độ chính xác số học và
+  kích thước đồ thị.
+  \item Ghi nhận rõ phạm vi và giới hạn của các phép đo để không suy rộng vượt
+  quá dữ liệu thực nghiệm.
+\end{itemize}
+
+\section{Phạm vi}
+\reportnote{TV4 viết và biên tập.}{Dữ liệu thực sự có trong dự án, giới hạn phân tích và các giả định; nêu rõ nội dung chưa có dữ liệu.}
+Các kết quả trong bản thảo được tạo trên đồ thị tổng hợp xác định bằng seed,
+ngoại trừ các bộ dữ liệu SNAP tùy chọn. Tại lần chạy tạo ra các tệp kết quả
+đang lưu trong dự án, bốn bộ dữ liệu SNAP được liệt kê đều chưa có trong thư
+mục dữ liệu. Vì vậy, báo cáo không đưa ra kết luận thực nghiệm trên các mạng
+SNAP thực.
+
+\section{Bố cục}
+\reportnote{TV4 viết và biên tập.}{Mô tả ngắn gọn nội dung từng chương và bảo đảm khớp với cấu trúc thực tế.}
+Chương 2 trình bày mô hình toán học và thuật toán. Chương 3 mô tả cách cài đặt
+và thiết kế thí nghiệm. Chương 4 tổng hợp các kết quả hiện có, kèm những giới
+hạn cần xử lý. Chương 5 nêu kết luận sơ bộ và các công việc cần hoàn tất.

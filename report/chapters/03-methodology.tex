@@ -1,0 +1,48 @@
+\chapter{Phương pháp và thiết kế thực nghiệm}
+\reportnote{TV4 viết và biên tập; TV1–TV3 cung cấp, kiểm tra phương pháp thuộc module của mình.}{Dữ liệu, biểu diễn, cấu hình E1–E9, cách đo và các giới hạn ảnh hưởng khả năng so sánh.}
+
+\section{Biểu diễn dữ liệu}
+\reportnote{TV1 viết; TV4 biên tập; TV2 và TV3 kiểm tra mức phù hợp với thuật toán và thí nghiệm.}{Nguồn/định dạng cạnh, quy ước đồ thị, CSR, loại cạnh lặp và seed của dữ liệu tổng hợp.}
+Danh sách cạnh được chuyển thành ma trận CSR. Cạnh trùng được loại bỏ, nhãn
+nút được chuẩn hóa thành chuỗi và sắp xếp để tạo chỉ số xác định. Cấu trúc này
+lưu các phần tử khác không, chỉ số cột và con trỏ hàng; do đó bộ nhớ ma trận
+phụ thuộc vào số cạnh thay vì bình phương số nút. Các đồ thị tổng hợp được
+sinh với seed được chỉ rõ trong từng thí nghiệm.
+
+\section{Các phép đo}
+\reportnote{TV4 viết và biên tập; TV1–TV3 xác nhận tham số và đầu ra thí nghiệm được phân công.}{Mục tiêu từng E1–E9, dữ liệu, tham số, đầu ra và tiêu chí đo.}
+Các thí nghiệm được lưu trong \texttt{results/tables/} dưới dạng CSV; hình
+hội tụ E2 được lưu trong \texttt{results/figures/e2\_convergence.png}. Bảng
+\ref{tab:experiment-map} tóm tắt dữ liệu và mục tiêu của từng phép đo. Các
+thời gian hiện có là một lần đo theo đồng hồ đơn điệu của tiến trình; mã chưa
+lưu thông tin cấu hình máy hoặc thống kê lặp.
+
+\begin{table}[htbp]
+\centering
+\caption{Tóm tắt cấu hình thí nghiệm theo mã nguồn}
+\label{tab:experiment-map}
+\begin{tabular}{cll}
+\toprule
+Mã & Dữ liệu/cấu hình & Đại lượng khảo sát\\
+\midrule
+E1 & Đồ thị 6 nút & Power Iteration và nghiệm trị riêng\\
+E2 & PA, $n=2000$, seed $7$ & Damping và số bước hội tụ\\
+E3 & PA, $n=100,500,1000$, seed $17$ & Dense và CSR, 10 bước\\
+E4 & PA-2000, seed $19$; Bow-tie-800 & Jacobi, Gauss--Seidel, GMRES\\
+E5 & PA, $n=2000$, seed $23$ & Vector \texttt{float32}/\texttt{float64}\\
+E6 & Đồ thị biên 6 nút & Vệt lặp tại $d=1$\\
+E7 & PA, $n=500$ đến $50000$, seed $29$ & Quy mô và thời gian chạy\\
+E8 & Bốn bộ SNAP tùy chọn & Khả dụng dữ liệu cục bộ\\
+E9 & PA, $n=2000$, seed $31$ & Độ ổn định thứ hạng theo damping\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Điều kiện so sánh và giới hạn đo}
+\reportnote{TV4 viết và biên tập; các chủ thí nghiệm xác nhận cách diễn giải phép đo của mình.}{Tính công bằng của so sánh, số lần lặp, chi phí được tính giờ, môi trường và những giới hạn cần công bố.}
+Thời gian trong các bảng là thời gian của từng lần chạy, không phải ước lượng
+đã loại nhiễu hoặc trung bình nhiều lần. Riêng E3, nhánh dense bao gồm việc
+dựng ma trận Google đặc trước 10 bước lặp, trong khi nhánh CSR gọi hàm Power
+Iteration; do đó thời gian phản ánh cả chi phí thiết lập theo mã thí nghiệm,
+không chỉ riêng một phép nhân ma trận. Các kết quả này cần được diễn giải như
+phép đo minh họa, không phải benchmark tổng quát.

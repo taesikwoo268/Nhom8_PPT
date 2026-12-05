@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.12.5)  5 DEC 2026 17:59
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.12.5)  5 DEC 2026 18:14
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -530,10 +530,7 @@ Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 28
 ) (F:\MikTex\tex/latex/l3kernel\l3backend-pdftex.def
 File: l3backend-pdftex.def 2026-11-26 L3 backend support: PDF output (pdfTeX)
 \l__color_backend_stack_int=\count318
-) (main.aux
-Package babel Info: 'vietnamese' activates 'vietnamese' shorthands.
-(babel)             Reported on input line 8.
-)
+) (main.aux)
 \openout1 = `main.aux'.
 
 LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 29.
@@ -609,6 +606,8 @@ File: epstopdf-sys.cfg 2021/03/18 v2.0 Configuration of epstopdf for MiKTeX
 * \@reversemarginfalse
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
+Package babel Info: 'vietnamese' activates 'vietnamese' shorthands.
+(babel)             Reported on input line 29.
 Package hyperref Info: Link coloring OFF on input line 29.
 (main.out) (main.out)
 \@outlinefile=\write3
@@ -663,7 +662,15 @@ File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 ) [1
 
 
-{C:/Users/Admin/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map} <./logo.png>]) (frontmatter/abstract.tex [1
+{C:/Users/Admin/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map} <./logo.png>]) (frontmatter/camdoan.tex [1
+
+
+]) (frontmatter/abstract.tex
+pdfTeX warning (ext4): destination with the same identifier (name{page.i}) has been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.15 \end{abstract}
+                    [1
 
 ]) (main.toc)
 \tf@toc=\write4
@@ -673,7 +680,7 @@ File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 pdfTeX warning (ext4): destination with the same identifier (name{page.i}) has been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.36 \listoftables
+l.37 \listoftables
                    [1
 
 ] (main.lot)
@@ -690,6 +697,12 @@ l.36 \listoftables
 
 ] (chapters/01-introduction.tex
 Ch\uhorn \ohorn ng 1.
+
+LaTeX Warning: Citation `page1999' on page 1 undefined on input line 10.
+
+
+LaTeX Warning: Citation `brin1998' on page 1 undefined on input line 10.
+
 
 pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has been already used, duplicate ignored
 <to be read again> 
@@ -720,6 +733,9 @@ Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 
 ) (chapters/03-methodology.tex [4]
 Ch\uhorn \ohorn ng 3.
+
+LaTeX Warning: Reference `tab:experiment-map' on page 5 undefined on input line 16.
+
 [5
 
 ]) (chapters/04-results.tex [6]
@@ -727,7 +743,7 @@ Ch\uhorn \ohorn ng 4.
 [7
 
 ]
-<../results/figures/e2_convergence.png, id=235, 462.528pt x 346.896pt>
+<../results/figures/e2_convergence.png, id=234, 462.528pt x 346.896pt>
 File: ../results/figures/e2_convergence.png Graphic file (type png)
 <use ../results/figures/e2_convergence.png>
 Package pdftex.def Info: ../results/figures/e2_convergence.png  used on input line 62.
@@ -752,19 +768,26 @@ Ch\uhorn \ohorn ng 5.
 LaTeX2e <2026-11-01>
 L3 programming layer <2026-11-26>
  ***********
+
+
+LaTeX Warning: There were undefined references.
+
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
 Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: E762EFABE6B39C0B3F081871ED79E151;5353.
  ) 
 Here is how much of TeX's memory you used:
- 12565 strings out of 467231
- 193465 string characters out of 5417740
- 631615 words of memory out of 5000000
- 41804 multiletter control sequences out of 15000+600000
+ 12575 strings out of 467231
+ 193758 string characters out of 5417740
+ 630968 words of memory out of 5000000
+ 41811 multiletter control sequences out of 15000+600000
  657721 words of font info for 100 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 74i,15n,79p,388b,578s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 74i,15n,79p,468b,578s stack positions out of 10000i,1000n,20000p,200000b,200000s
  <C:\Users\Admin\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\tcrm1000.pk><F:/MikTex/fonts/type1/public/amsfonts/cm/cmbx10.pfb><F:/MikTex/fonts/type1/public/amsfonts/cm/cmex10.pfb><F:/MikTex/fonts/type1/public/amsfonts/cm/cmmi10.pfb><F:/MikTex/fonts/type1/public/amsfonts/cm/cmmi12.pfb><F:/MikTex/fonts/type1/public/amsfonts/cm/cmmi7.pfb><F:/MikTex/fonts/type1/public/amsfonts/cm/cmmi9.pfb><F:/MikTex/fonts/type1/public/amsfonts/cm/cmmib10.pfb><F:/MikTex/fonts/type1/public/amsfonts/cm/cmr10.pfb><F:/MikTex/fonts/type1/public/amsfonts/cm/cmr12.pfb><F:/MikTex/fonts/type1/public/amsfonts/cm/cmr6.pfb><F:/MikTex/fonts/type1/public/amsfonts/cm/cmr7.pfb><F:/MikTex/fonts/type1/public/amsfonts/cm/cmr9.pfb><F:/MikTex/fonts/type1/public/amsfonts/cm/cmsy10.pfb><F:/MikTex/fonts/type1/public/amsfonts/cm/cmsy7.pfb><F:/MikTex/fonts/type1/vntex/vnr/vnbx10.pfb><F:/MikTex/fonts/type1/vntex/vnr/vnbx12.pfb><F:/MikTex/fonts/type1/vntex/vnr/vnbx9.pfb><F:/MikTex/fonts/type1/vntex/vnr/vnr10.pfb><F:/MikTex/fonts/type1/vntex/vnr/vnr9.pfb><F:/MikTex/fonts/type1/vntex/vnr/vnti10.pfb><F:/MikTex/fonts/type1/vntex/vnr/vnti9.pfb><F:/MikTex/fonts/type1/vntex/vnr/vntt10.pfb><F:/MikTex/fonts/type1/vntex/vnr/vntt9.pfb>
-Output written on main.pdf (19 pages, 752285 bytes).
+Output written on main.pdf (20 pages, 755825 bytes).
 PDF statistics:
  390 PDF objects out of 1000 (max. 8388607)
  65 named destinations out of 1000 (max. 500000)

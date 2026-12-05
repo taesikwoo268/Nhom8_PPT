@@ -1,0 +1,28 @@
+\babel@toc {vietnamese}{}\relax 
+\contentsline {chapter}{\numberline {1}Mở đầu}{1}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Đặt vấn đề}{1}{section.1.1}%
+\contentsline {section}{\numberline {1.2}Mục tiêu}{1}{section.1.2}%
+\contentsline {section}{\numberline {1.3}Phạm vi}{2}{section.1.3}%
+\contentsline {section}{\numberline {1.4}Bố cục}{2}{section.1.4}%
+\contentsline {chapter}{\numberline {2}Cơ sở lý thuyết}{3}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Đồ thị và ma trận liên kết}{3}{section.2.1}%
+\contentsline {section}{\numberline {2.2}Toán tử Google và nút treo}{3}{section.2.2}%
+\contentsline {section}{\numberline {2.3}Vector PageRank và phương pháp lũy thừa}{4}{section.2.3}%
+\contentsline {section}{\numberline {2.4}Dạng hệ tuyến tính và trường hợp $d=1$}{4}{section.2.4}%
+\contentsline {chapter}{\numberline {3}Phương pháp và thiết kế thực nghiệm}{5}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Biểu diễn dữ liệu}{5}{section.3.1}%
+\contentsline {section}{\numberline {3.2}Các phép đo}{5}{section.3.2}%
+\contentsline {section}{\numberline {3.3}Điều kiện so sánh và giới hạn đo}{5}{section.3.3}%
+\contentsline {chapter}{\numberline {4}Kết quả và thảo luận}{7}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Đối chiếu nghiệm trên đồ thị nhỏ (E1)}{7}{section.4.1}%
+\contentsline {section}{\numberline {4.2}Ảnh hưởng của damping đến hội tụ (E2)}{7}{section.4.2}%
+\contentsline {section}{\numberline {4.3}Dense và CSR (E3)}{8}{section.4.3}%
+\contentsline {section}{\numberline {4.4}Các bộ giải hệ tuyến tính (E4)}{9}{section.4.4}%
+\contentsline {section}{\numberline {4.5}Độ chính xác số học (E5)}{9}{section.4.5}%
+\contentsline {section}{\numberline {4.6}Vệt lặp tại $d=1$ (E6)}{10}{section.4.6}%
+\contentsline {section}{\numberline {4.7}Khả năng mở rộng trên đồ thị tổng hợp (E7)}{10}{section.4.7}%
+\contentsline {section}{\numberline {4.8}Dữ liệu SNAP (E8)}{10}{section.4.8}%
+\contentsline {section}{\numberline {4.9}Độ ổn định thứ hạng theo damping (E9)}{11}{section.4.9}%
+\contentsline {chapter}{\numberline {5}Kết luận và công việc tiếp theo}{12}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Kết luận sơ bộ}{12}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Công việc cần hoàn tất}{12}{section.5.2}%

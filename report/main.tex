@@ -1,19 +1,15 @@
-\documentclass{ctexrep}
+\documentclass[a4paper]{report}
 
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs}
 \usepackage{graphicx}
+\usepackage{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
 \usepackage{hyperref}
 
-\ctexset{
-  chapter = {
-    name = {Chương~,},
-    number = \arabic{chapter},
-  },
-  section = {
-    format = \raggedright\large\bfseries,
-  },
-}
+\renewcommand{\chaptername}{Chương}
 \renewcommand{\abstractname}{Tóm tắt}
 \renewcommand{\contentsname}{Mục lục}
 \renewcommand{\listtablename}{Danh mục bảng}
@@ -30,16 +26,11 @@
   \normalsize\medskip
 }
 
-\title{Ứng dụng phương pháp lũy thừa và bài toán trị riêng trong thuật toán PageRank}
-\author{Nhóm 8\\[1ex]
-  Thành viên: \textit{[Bổ sung họ tên và mã số sinh viên]}}
-\date{\textit{[Bổ sung tên học phần, giảng viên, đơn vị và năm học]}}
-
 \begin{document}
 
-\maketitle
+\input{frontmatter/titlepage}
 \pagenumbering{roman}
-\input{report/frontmatter/abstract}
+\input{frontmatter/abstract}
 
 \tableofcontents
 \listoftables
@@ -47,11 +38,11 @@
 \clearpage
 \pagenumbering{arabic}
 
-\input{report/chapters/01-introduction}
-\input{report/chapters/02-theory}
-\input{report/chapters/03-methodology}
-\input{report/chapters/04-results}
-\input{report/chapters/05-conclusion}
-\input{report/references}
+\input{chapters/01-introduction}
+\input{chapters/02-theory}
+\input{chapters/03-methodology}
+\input{chapters/04-results}
+\input{chapters/05-conclusion}
+\input{references}
 
 \end{document}

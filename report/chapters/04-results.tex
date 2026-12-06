@@ -6,7 +6,8 @@
 E1 dùng đồ thị sáu nút, damping mặc định $d=0.85$, tolerance
 $10^{-12}$ và tối đa 2000 vòng lặp. Vector do Power Iteration và vector riêng
 trội tham chiếu khớp đến sai khác $L_1$ xấp xỉ
-$4.30\times10^{-13}$. Sai số tuyệt đối lớn nhất theo từng nút xấp xỉ
+$4.30\times10^{-13}$. Residual $\|G\mathbf{x}-\mathbf{x}\|_1$ của nghiệm Power
+Iteration là $7.95\times10^{-13}$, còn sai số tuyệt đối lớn nhất theo từng nút xấp xỉ
 $2.15\times10^{-13}$.
 
 \begin{table}[htbp]
@@ -34,28 +35,36 @@ trúc đồ thị hoặc chứng minh độ chính xác cho mọi đầu vào.
 \section{Ảnh hưởng của damping đến hội tụ (E2)}
 \reportnote{TV3 viết; TV4 biên tập.}{Damping, số vòng lặp, sai khác cuối, hình hội tụ và giải thích xu hướng theo hệ số co.}
 Trên đồ thị preferential-attachment gồm 2000 nút (seed $7$), tolerance
-$10^{-8}$, số vòng lặp tăng từ 21 khi $d=0.5$ lên 72 khi $d=0.95$. Sai khác
-$L_1$ cuối cùng giữa hai bước đều không vượt quá tolerance.
+$10^{-8}$, E2 khảo sát bốn giá trị damping và hai vector khởi tạo: phân phối
+đều (uniform) và vector one-hot tại nút $0$. Số vòng lặp tăng khi $d$ tiến gần
+$1$; đồng thời vector one-hot cần nhiều vòng lặp hơn vector đều trong cả bốn
+trường hợp. Sai khác $L_1$ cuối cùng giữa hai bước đều không vượt quá tolerance.
 
 \begin{table}[htbp]
 \centering
 \caption{Số vòng lặp và sai khác bước cuối của E2}
 \label{tab:e2}
-\begin{tabular}{ccc}
+\begin{tabular}{cccrr}
 \toprule
-$d$ & Số vòng lặp & Sai khác $L_1$ cuối\\
+$d$ & Khởi tạo & Số vòng lặp & Sai khác $L_1$ cuối & Cận hậu nghiệm\\
 \midrule
-0.50 & 21 & $5.58\times10^{-9}$\\
-0.70 & 33 & $7.79\times10^{-9}$\\
-0.85 & 50 & $8.65\times10^{-9}$\\
-0.95 & 72 & $8.01\times10^{-9}$\\
+0.50 & Uniform & 21 & $5.58\times10^{-9}$ & $5.58\times10^{-9}$\\
+0.50 & One-hot & 23 & $5.36\times10^{-9}$ & $5.36\times10^{-9}$\\
+0.70 & Uniform & 33 & $7.79\times10^{-9}$ & $1.82\times10^{-8}$\\
+0.70 & One-hot & 35 & $8.79\times10^{-9}$ & $2.05\times10^{-8}$\\
+0.85 & Uniform & 50 & $8.65\times10^{-9}$ & $4.90\times10^{-8}$\\
+0.85 & One-hot & 53 & $8.10\times10^{-9}$ & $4.59\times10^{-8}$\\
+0.95 & Uniform & 72 & $8.01\times10^{-9}$ & $1.52\times10^{-7}$\\
+0.95 & One-hot & 75 & $9.19\times10^{-9}$ & $1.75\times10^{-7}$\\
 \bottomrule
 \end{tabular}
 \end{table}
 
 Xu hướng này phù hợp với hệ số co lý thuyết: khi $d$ tiến gần $1$, cận co yếu
-đi và phép lặp có thể cần nhiều bước hơn. Kết quả chỉ phản ánh đồ thị và
-tolerance cụ thể của thí nghiệm.
+đi và phép lặp có thể cần nhiều bước hơn. Với cùng một giá trị damping, điểm
+khởi tạo one-hot cũng làm tăng số vòng lặp so với phân phối đều, do khoảng cách
+ban đầu tới nghiệm lớn hơn. Các kết quả chỉ phản ánh đồ thị, seed và tolerance
+cụ thể của thí nghiệm; không nên suy rộng thành kết luận cho mọi đồ thị.
 
 \begin{figure}[htbp]
 \centering

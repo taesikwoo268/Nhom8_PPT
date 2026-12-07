@@ -20,11 +20,38 @@ def dense_google(graph: CSRGraph, damping: float = 0.85) -> np.ndarray:
 def eigen_reference(graph: CSRGraph, damping: float = 0.85) -> tuple[np.ndarray, np.ndarray]:
     """Return eigenvalues and normalized dominant right eigenvector."""
     values, vectors = np.linalg.eig(dense_google(graph, damping))
-    dominant_index = int(np.argmax(np.abs(values)))
+    # For a stochastic matrix the PageRank eigenvalue is the one closest to 1.
+    dominant_index = int(np.argmin(np.abs(values - 1.0)))
     vector = np.real_if_close(vectors[:, dominant_index]).real
     vector = np.abs(vector)
     vector /= vector.sum()
     return values, vector
+
+
+def residual_l1(
+    graph: CSRGraph,
+    vector: np.ndarray,
+    damping: float = 0.85,
+    teleport: np.ndarray | None = None,
+) -> float:
+    """Return ``||Gx - x||_1`` for a candidate PageRank vector."""
+    values = np.asarray(vector, dtype=np.float64)
+    if values.shape != (graph.node_count,):
+        raise ValueError("vector length must equal the number of graph nodes")
+    if not np.all(np.isfinite(values)):
+        raise ValueError("vector must contain only finite values")
+    return float(np.abs(google_matvec(graph, values, damping, teleport) - values).sum())
+
+
+def spectral_bound(damping: float, iterations: int, initial_error: float = 2.0) -> float:
+    """Return the a-priori L1 contraction bound ``d**k * initial_error``."""
+    if not 0 <= damping < 1:
+        raise ValueError("damping must be in the range [0, 1)")
+    if iterations < 0:
+        raise ValueError("iterations must be nonnegative")
+    if not np.isfinite(initial_error) or initial_error < 0:
+        raise ValueError("initial_error must be finite and nonnegative")
+    return float(initial_error * damping**iterations)
 
 
 def posterior_error_bound(damping: float, step_delta: float) -> float:

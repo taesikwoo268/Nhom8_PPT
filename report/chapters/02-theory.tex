@@ -73,6 +73,28 @@ cận hậu nghiệm thường dùng là
 Vì vậy, sai khác giữa hai bước không đồng nhất với sai số thật, nhưng có thể
 dùng để suy ra một cận khi các giả thiết của mô hình được thỏa mãn.
 
+\section{Kiểm chứng trị riêng và các cận hội tụ}
+Đối với đồ thị nhỏ, ma trận Google có thể được dựng ở dạng đặc để tính nghiệm
+tham chiếu bằng phân rã trị riêng. Nghiệm được chọn là vector riêng phải ứng
+với trị riêng gần $1$ nhất, sau đó lấy phần thực, chuẩn hóa về tổng bằng $1$ và
+đối chiếu với nghiệm do phương pháp lũy thừa sinh ra. Đại lượng kiểm chứng
+chính là sai số
+\[
+  \|\mathbf{x}_{\mathrm{power}}-\mathbf{x}_{\mathrm{eig}}\|_1.
+\]
+
+Ngoài cận hậu nghiệm ở trên, từ tính co của toán tử Google ta có cận tiên
+nghiệm
+\[
+  \|\mathbf{x}^{(k)}-\boldsymbol{\pi}\|_1
+  \leq d^k\|\mathbf{x}^{(0)}-\boldsymbol{\pi}\|_1
+  \leq 2d^k,
+\]
+vì khoảng cách $L_1$ giữa hai vector xác suất không vượt quá $2$. Cận này cho
+thấy khi $d$ tăng thì tốc độ suy giảm lý thuyết chậm lại. Trong thực nghiệm,
+cần báo cáo đồng thời sai khác giữa hai bước, cận hậu nghiệm và sai số so với
+nghiệm tham chiếu thay vì xem chúng là cùng một đại lượng.
+
 \section{Dạng hệ tuyến tính và trường hợp $d=1$}
 \reportnote{TV3 viết và biên tập với TV4.}{Dạng hệ tuyến tính có hiệu chỉnh nút treo và điều kiện hội tụ/chu kỳ khi $d=1$.}
 Khi $d<1$, phương trình điểm bất động tương đương hệ

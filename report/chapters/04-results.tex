@@ -146,47 +146,172 @@ thời gian nếu cần kết luận về hiệu năng.
 
 \section{Vệt lặp tại $d=1$ (E6)}
 \reportnote{TV1 viết; TV4 biên tập; TV3 rà soát giải thích tính chu kỳ.}{Đồ thị biên, nút treo, lớp đóng, vệt lặp $d=1$ và giới hạn của quan sát hữu hạn.}
-Tệp kết quả E6 lưu 20 bước với $d=1$. Tổng khối lượng xác suất ở các bước
-được ghi nhận xấp xỉ $1$, còn sai khác bước thứ 20 là khoảng $0.0437$. Đồ thị
-biên có lớp đóng gồm hai nút nối luân phiên; lớp này có chu kỳ 2. Vệt hữu hạn
-được dùng để minh họa hành vi trước khi kết luận về sự hội tụ; không dùng riêng
-giá trị sau 20 bước để khẳng định trạng thái giới hạn.
+Thí nghiệm E6 khảo sát hành vi lặp của vectơ phân phối xác suất khi hệ số
+damping bằng $d=1$. Điểm này nằm ngoài miền của ma trận Google thông thường,
+nơi $d<1$ được sử dụng để bảo đảm thành phần teleport làm suy yếu tính chu kỳ
+của đồ thị. E6 vì vậy không xem $d=1$ là phương án tính PageRank tiêu chuẩn,
+mà dùng phép lặp ma trận liên kết đã chỉnh sửa nút treo để minh họa giới hạn
+của quá trình hội tụ khi loại bỏ hẳn teleport.
 
-\section{Khả năng mở rộng trên đồ thị tổng hợp (E7)}
-\reportnote{TV1 viết; TV4 biên tập.}{Kích thước, số cạnh, nút treo, CSR, vòng lặp, thời gian và seed.}
-E7 dùng đồ thị preferential-attachment seed $29$, một lần đo cho mỗi kích
-thước, tolerance $10^{-8}$ và tối đa 200 vòng lặp. Cả bốn trường hợp đều báo
-hội tụ. Từ 500 lên 50\,000 nút, số cạnh tăng từ 1\,491 lên 149\,991, dung
-lượng CSR ước tính tăng từ 19\,896 lên 1\,999\,896 byte; thời gian ghi nhận
-tăng từ khoảng $9.63\times10^{-4}$ lên $5.71\times10^{-2}$ giây.
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.78\textwidth]{../results/figures/e6_edge_cases.png}
+\caption{Đồ thị kiểm thử sáu nút của thí nghiệm E6}
+\label{fig:e6_edge_cases}
+\end{figure}
+
+Đồ thị kiểm thử gồm sáu nút có nhãn từ $0$ đến $5$. Các cạnh định hướng là
+\((0,1)\), \((0,2)\), \((1,2)\), \((1,5)\), \((2,0)\), \((2,3)\), \((3,4)\)
+và \((4,3)\). Như minh họa trong Hình~\ref{fig:e6_edge_cases}, nút $5$ là nút
+treo vì không có cạnh đi ra, hai nút $3$, $4$ tạo thành lớp đóng có chu kỳ 2
+và các nút còn lại là thành phần chuyển tiếp. Trong 20 bước lặp đầu, vectơ
+khởi tạo được chọn là phân phối đều \(x^{(0)}=(1/6,\ldots,1/6)\). Mỗi bước
+mới được tính bằng
+\[
+x^{(k+1)}=Hx^{(k)}
++x^{(k)}_{\mathrm{dangling}}\frac{\mathbf{1}}{n},
+\]
+trong đó \(x^{(k)}_{\mathrm{dangling}}\) là tổng khối lượng xác suất của nút
+treo và \(n=6\). Phép cộng hạng này phân phối khối lượng của nút treo đều cho
+mọi nút, do $d=1$ và không có thành phần teleport riêng.
 
 \begin{table}[htbp]
 \centering
-\caption{Kết quả mở rộng E7}
-\label{tab:e7}
-\begin{tabular}{rrrrr}
+\caption{Sai khác L1 giữa hai vectơ liên tiếp trong E6 tại $d=1$}
+\label{tab:e6}
+\begin{tabular}{rrrr}
 \toprule
-Nút & Cạnh & CSR (byte) & Số vòng lặp & Thời gian (giây)\\
+Bước & $d$ & Sai khác $\|x^{(k)}-x^{(k-1)}\|_1$ & Tổng khối lượng\\
 \midrule
-500 & 1\,491 & 19\,896 & 37 & 0.000963\\
-2\,000 & 5\,991 & 79\,896 & 40 & 0.001617\\
-10\,000 & 29\,991 & 399\,896 & 45 & 0.007161\\
-50\,000 & 149\,991 & 1\,999\,896 & 49 & 0.057066\\
+$1$ & $1$ & $0.333333$ & $1.000000$\\
+$5$ & $1$ & $0.110811$ & $1.000000$\\
+$10$ & $1$ & $0.058484$ & $1.000000$\\
+$15$ & $1$ & $0.046014$ & $1.000000$\\
+$20$ & $1$ & $0.043675$ & $1.000000$\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Trong cấu hình sinh đồ thị này, số cạnh và dung lượng CSR tăng gần tuyến tính
-theo số nút. Thời gian chỉ là số đo đơn lẻ, phụ thuộc môi trường thực thi; cần
-lặp phép đo và ghi cấu hình máy trước khi dùng để khái quát hiệu năng.
+Tệp kết quả lưu đầy đủ 20 giá trị sai khác liên tiếp trong
+\texttt{e6\_d1\_periodicity.csv}. Tổng khối lượng xác suất duy trì xấp xỉ bằng
+\(1\) tại mọi bước; do đó, lượng xác suất không bị giảm qua phép lặp. Tuy
+nhiên, sai khác \(L_1\) vẫn khác \(0\) và giảm chậm trong giai đoạn quan sát:
+khoảng cách tại bước 1 là \(0.333333\), tại bước 10 là \(0.058484\), tại bước
+20 chỉ còn \(0.043675\). Việc sai khác giảm không chứng minh rằng mọi thành
+phần đều hội tụ tới một vector dừng, vì đồ thị có lớp đóng hai nút với cạnh
+\(3\rightleftharpoons4\) tạo hành vi luân phiên.
+
+Ở lớp đóng \((3,4)\), mỗi nút chỉ liên kết đến nút còn lại. Khi xác suất đã
+đi vào lớp này, trạng thái có thể chuyển giữa hai vector hai chiều thay phiên
+theo chu kỳ 2. Thành phần chu kỳ còn làm vectơ toàn đồ thị phụ thuộc vào vị trí
+bước lặp; do đó giá trị sai khác $L_1$ có thể dao động và không đi về $0$
+trong quan sát hữu hạn. Kết quả này minh họa lý do $d<1$ thường được chọn:
+thành phần teleport làm mất tính chu kỳ mạnh, đưa ma trận Google về trạng thái
+dễ hội tụ hơn.
+
+Kết quả E6 không được dùng để khẳng định vector PageRank tại $d=1$ hoặc suy ra
+sai khác tới trạng thái giới hạn. Tệp CSV chỉ mô tả vệt 20 bước đầu của phép
+lặp; xác nhận tính tuần hoàn hay vector giới hạn cần phân tích riêng phổ của
+ma trận hoặc các bước lặp đủ dài kèm kiểm chứng không phụ thuộc quan sát hữu
+hạn.
+
+\section{Khả năng mở rộng trên đồ thị tổng hợp (E7)}
+\reportnote{TV1 viết; TV4 biên tập.}{Kích thước, số cạnh, nút treo, CSR, vòng lặp, thời gian và seed.}
+Thí nghiệm E7 khảo sát ảnh hưởng của quy mô đồ thị lên chi phí lưu trữ và
+thời gian thực hiện Power Iteration. Bốn đồ thị preferential-attachment (PA)
+có \(500\), \(2\,000\), \(10\,000\) và \(50\,000\) nút được sinh với seed
+\(29\), cùng cấu hình ba cạnh mới trên mỗi nút theo tham số mặc định của bộ
+sinh. Với mỗi đồ thị, Power Iteration bắt đầu từ phân phối đều, dùng damping
+\(d=0.85\), tolerance \(10^{-8}\) và giới hạn tối đa 200 vòng lặp. Thời gian
+được đo riêng cho lời gọi Power Iteration; bước sinh đồ thị diễn ra trước khi
+bắt đầu bấm giờ. Dung lượng CSR được tính từ bộ nhớ của ba mảng lưu trữ ma trận
+(\texttt{data}, \texttt{indices}, \texttt{indptr}), không bao gồm toàn bộ chi
+phí phụ trợ của đối tượng Python.
+
+\begin{table}[htbp]
+\centering
+\caption{Quy mô đồ thị và kết quả Power Iteration trong E7}
+\label{tab:e7}
+\begin{tabular}{rrrrrrr}
+\toprule
+Nút & Cạnh & Nút treo & CSR (byte) & Vòng lặp & Hội tụ & Thời gian (giây)\\
+\midrule
+500 & 1\,491 & 1 & 19\,896 & 37 & Có & 0.000963\\
+2\,000 & 5\,991 & 1 & 79\,896 & 40 & Có & 0.001617\\
+10\,000 & 29\,991 & 1 & 399\,896 & 45 & Có & 0.007161\\
+50\,000 & 149\,991 & 1 & 1\,999\,896 & 49 & Có & 0.057066\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Kết quả cho thấy cả bốn lần chạy đều đạt tiêu chí dừng trước giới hạn 200
+vòng lặp. Khi số nút tăng 100 lần, từ \(500\) lên \(50\,000\), số cạnh tăng
+từ \(1\,491\) lên \(149\,991\), còn dung lượng các mảng CSR tăng từ
+\(19\,896\) lên \(1\,999\,896\) byte, cũng xấp xỉ 100 lần. Đây là xu hướng
+phù hợp với cách lưu trữ thưa: trong cấu hình PA này, số cạnh tăng gần tuyến
+tính theo số nút, thay vì phải lưu \(n^2\) phần tử như ma trận đặc. Số nút
+treo được ghi nhận là một ở cả bốn kích thước; do đó, tỷ lệ nút treo giảm khi
+quy mô đồ thị tăng, dù thí nghiệm không khảo sát riêng ảnh hưởng của tỷ lệ nút
+treo đến hội tụ.
+
+Số vòng lặp tăng từ \(37\) lên \(49\) khi quy mô tăng, nhưng vẫn ở cùng bậc
+độ lớn trong các trường hợp đã đo. Thời gian thực hiện tương ứng tăng từ
+khoảng \(9.63\times10^{-4}\) giây lên \(5.71\times10^{-2}\) giây. Kết quả này
+cho thấy tổng chi phí tính toán tăng theo quy mô dù số vòng lặp chỉ tăng vừa
+phải; trong mỗi vòng, phép nhân ma trận thưa vẫn phải xử lý dữ liệu liên quan
+đến nút và cạnh. Tuy nhiên, mỗi kích thước chỉ được đo một lần, thời gian nhỏ
+có thể chịu ảnh hưởng đáng kể bởi nhiễu hệ thống, và không có thông tin cấu
+hình phần cứng kèm theo. Vì vậy, các số thời gian chỉ có giá trị mô tả cho lần
+chạy này, chưa đủ để khẳng định quy luật độ phức tạp hay so sánh hiệu năng
+tổng quát. Muốn đưa ra kết luận chắc chắn hơn cần lặp nhiều lần trên cùng môi
+trường, báo cáo thống kê thời gian và tách riêng chi phí sinh đồ thị với chi
+phí tính PageRank.
 
 \section{Dữ liệu SNAP (E8)}
 \reportnote{TV1 viết; TV4 biên tập.}{Trạng thái từng bộ dữ liệu, nguồn, thống kê đồ thị và kết quả chạy; nêu rõ khi dữ liệu chưa có.}
-Tại lần chạy được ghi trong CSV, các tệp Wiki-Vote, web-Stanford,
-web-NotreDame và web-Google đều có trạng thái \texttt{not downloaded}. Vì
-vậy, E8 hiện xác nhận trạng thái sẵn có của dữ liệu cục bộ, chưa tạo ra thống
-kê mạng hay kết quả PageRank trên SNAP. Đây là giới hạn dữ liệu, không phải
-kết quả thuật toán.
+Thí nghiệm E8 được thiết kế để kiểm tra khả năng nạp dữ liệu đồ thị có quy mô
+lớn từ các bộ SNAP đặt sẵn tại thư mục cục bộ \texttt{data/}. Bốn tệp được
+hỗ trợ gồm Wiki-Vote, web-Stanford, web-NotreDame và web-Google. Các tệp nén
+\texttt{.gz} được đọc trực tiếp theo định dạng edge-list: mỗi dòng dữ liệu
+cung cấp nút nguồn và nút đích, còn các dòng chú thích bắt đầu bằng ký tự
+\texttt{\#} được bỏ qua. Sau khi đọc, các cạnh được chuẩn hóa và loại trùng
+trước khi chuyển thành cấu trúc đồ thị CSR dùng chung với những thí nghiệm
+khác. Với từng đồ thị nạp thành công, chương trình chạy Power Iteration với
+damping \(d=0.85\), tolerance \(10^{-8}\) và tối đa 200 vòng lặp.
+
+\begin{table}[htbp]
+\centering
+\caption{Thống kê dữ liệu và kết quả PageRank của E8}
+\label{tab:e8}
+\begin{tabular}{lrrrrr}
+\toprule
+Bộ dữ liệu & Nút & Cạnh & CSR (byte) & Vòng lặp & Hội tụ\\
+\midrule
+Wiki-Vote & 7\,115 & 103\,689 & 1\,272\,732 & 23 & Có\\
+web-Stanford & 281\,903 & 2\,312\,497 & 28\,877\,580 & 91 & Có\\
+web-NotreDame & 325\,729 & 1\,497\,134 & 19\,268\,528 & 84 & Có\\
+web-Google & 875\,713 & 5\,105\,039 & 64\,763\,324 & 90 & Có\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Kết quả tại Bảng~\ref{tab:e8} cho thấy cả bốn bộ dữ liệu đều được nạp và
+Power Iteration đều đạt tiêu chí hội tụ trước giới hạn 200 vòng lặp. Wiki-Vote
+có quy mô nhỏ nhất với 7\,115 nút và 103\,689 cạnh, đồng thời cần ít vòng lặp
+nhất (23). Ngược lại, web-Google là đồ thị lớn nhất trong lần chạy này, với
+875\,713 nút và 5\,105\,039 cạnh; các mảng CSR chiếm 64\,763\,324 byte và
+thuật toán hội tụ sau 90 vòng lặp. web-Stanford và web-NotreDame lần lượt hội
+tụ sau 91 và 84 vòng lặp. Như vậy, trong bốn trường hợp đã chạy, số vòng lặp
+không tăng đơn điệu theo số nút hay số cạnh; số vòng lặp phản ánh đặc tính
+hội tụ của từng đồ thị cùng cấu hình damping và tiêu chí dừng, không chỉ riêng
+quy mô.
+
+Dung lượng CSR trong bảng là tổng kích thước các mảng lưu trữ thưa, không
+phải tổng bộ nhớ tiến trình. Kết quả hiện tại xác nhận bộ đọc có thể nạp các
+tệp SNAP này và phép lặp đạt tiêu chí dừng đã đặt; thí nghiệm không đo thời
+gian chạy, không so sánh chất lượng thứ hạng với một nghiệm tham chiếu và
+không đủ để khái quát hiệu năng cho mọi bộ SNAP. Các kết luận vì vậy được giới
+hạn ở bốn dữ liệu và cấu hình đã thử.
 
 \section{Độ ổn định thứ hạng theo damping (E9)}
 \reportnote{TV4 viết và biên tập; TV3 xác nhận định nghĩa Spearman/Kendall/Top-k/$L_1$.}{Damping tham chiếu, các metric xếp hạng, sai khác xác suất và giới hạn tổng quát hóa.}

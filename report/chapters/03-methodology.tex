@@ -3,11 +3,32 @@
 
 \section{Biểu diễn dữ liệu}
 \reportnote{TV1 viết; TV4 biên tập; TV2 và TV3 kiểm tra mức phù hợp với thuật toán và thí nghiệm.}{Nguồn/định dạng cạnh, quy ước đồ thị, CSR, loại cạnh lặp và seed của dữ liệu tổng hợp.}
-Danh sách cạnh được chuyển thành ma trận CSR. Cạnh trùng được loại bỏ, nhãn
-nút được chuẩn hóa thành chuỗi và sắp xếp để tạo chỉ số xác định. Cấu trúc này
-lưu các phần tử khác không, chỉ số cột và con trỏ hàng; do đó bộ nhớ ma trận
-phụ thuộc vào số cạnh thay vì bình phương số nút. Các đồ thị tổng hợp được
-sinh với seed được chỉ rõ trong từng thí nghiệm.
+Đồ thị có hướng được biểu diễn bằng danh sách cạnh có thứ tự \((u,v)\), trong
+đó \(u\) là nút nguồn và \(v\) là nút đích. Dữ liệu đầu vào hỗ trợ tệp CSV
+hai cột, danh sách cạnh kiểu SNAP ở dạng văn bản hoặc nén \texttt{.gz}, cùng
+các đồ thị tổng hợp được sinh từ mã nguồn. Các nguồn dữ liệu đều được chuẩn hóa
+về cấu trúc thưa \texttt{CSRGraph} và loại bỏ các cạnh trùng lặp.
+
+Nhãn nút được chuyển thành chuỗi, sắp xếp theo thứ tự từ điển và gán chỉ số
+nguyên bắt đầu từ \(0\). Cách ánh xạ này không phụ thuộc vào thứ tự các dòng
+cạnh trong tệp đầu vào. Ma trận liên kết \(H\) tuân theo quy ước hàng đích --
+cột nguồn (\texttt{H[target, source]}): mỗi cột ứng với nút không treo có tổng
+bằng \(1\), còn cột của nút treo chứa toàn phần tử bằng \(0\).
+
+Ma trận \(H\) được lưu ở định dạng Compressed Sparse Row (CSR) với ba mảng
+\texttt{data}, \texttt{indices} và \texttt{indptr}. Biểu diễn CSR chỉ lưu các
+cạnh khác không nên phù hợp với đồ thị thưa và sử dụng bộ nhớ theo số cạnh
+thay vì theo \(n^2\). Thông tin nút treo được lưu trong vectơ boolean
+\texttt{dangling} để phục vụ các phép tính PageRank tiếp theo.
+
+Các đồ thị tổng hợp được sinh với \texttt{seed} cố định để tái lập kết quả.
+Mô hình preferential-attachment (PA) nối nút mới theo trọng số bậc, mô hình
+Bow-tie tạo các cụm liên thông và cạnh liên kết chéo, còn đồ thị sáu nút chứa
+các cấu trúc đặc trưng như nút treo và chu kỳ hai nút. Bốn bộ dữ liệu SNAP
+được hỗ trợ là \texttt{Wiki-Vote}, \texttt{web-Stanford},
+\texttt{web-NotreDame} và \texttt{web-Google}. Chương trình chỉ nạp dữ liệu
+khi tệp đã có trong thư mục \texttt{data/} và không tự tải từ Internet; nếu
+thiếu tệp, thí nghiệm ghi trạng thái \texttt{not downloaded}.
 
 \section{Các phép đo}
 \reportnote{TV4 viết và biên tập; TV1–TV3 xác nhận tham số và đầu ra thí nghiệm được phân công.}{Mục tiêu từng E1–E9, dữ liệu, tham số, đầu ra và tiêu chí đo.}

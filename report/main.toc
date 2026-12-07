@@ -1,4 +1,5 @@
 \babel@toc {vietnamese}{}\relax 
+\contentsline {chapter}{Danh mục ký hiệu và chữ viết tắt}{iv}{chapter*.4}%
 \contentsline {chapter}{\numberline {1}Mở đầu}{1}{chapter.1}%
 \contentsline {section}{\numberline {1.1}Đặt vấn đề}{1}{section.1.1}%
 \contentsline {section}{\numberline {1.2}Mục tiêu}{1}{section.1.2}%
@@ -12,8 +13,8 @@
 \contentsline {section}{\numberline {2.5}Dạng hệ tuyến tính và trường hợp $d=1$}{5}{section.2.5}%
 \contentsline {chapter}{\numberline {3}Phương pháp và thiết kế thực nghiệm}{6}{chapter.3}%
 \contentsline {section}{\numberline {3.1}Biểu diễn dữ liệu}{6}{section.3.1}%
-\contentsline {section}{\numberline {3.2}Các phép đo}{6}{section.3.2}%
-\contentsline {section}{\numberline {3.3}Điều kiện so sánh và giới hạn đo}{6}{section.3.3}%
+\contentsline {section}{\numberline {3.2}Các phép đo}{7}{section.3.2}%
+\contentsline {section}{\numberline {3.3}Điều kiện so sánh và giới hạn đo}{7}{section.3.3}%
 \contentsline {chapter}{\numberline {4}Kết quả và thảo luận}{8}{chapter.4}%
 \contentsline {section}{\numberline {4.1}Đối chiếu nghiệm trên đồ thị nhỏ (E1)}{8}{section.4.1}%
 \contentsline {section}{\numberline {4.2}Ảnh hưởng của damping đến hội tụ (E2)}{8}{section.4.2}%
@@ -21,9 +22,9 @@
 \contentsline {section}{\numberline {4.4}Các bộ giải hệ tuyến tính (E4)}{10}{section.4.4}%
 \contentsline {section}{\numberline {4.5}Độ chính xác số học (E5)}{11}{section.4.5}%
 \contentsline {section}{\numberline {4.6}Vệt lặp tại $d=1$ (E6)}{11}{section.4.6}%
-\contentsline {section}{\numberline {4.7}Khả năng mở rộng trên đồ thị tổng hợp (E7)}{11}{section.4.7}%
-\contentsline {section}{\numberline {4.8}Dữ liệu SNAP (E8)}{11}{section.4.8}%
-\contentsline {section}{\numberline {4.9}Độ ổn định thứ hạng theo damping (E9)}{12}{section.4.9}%
-\contentsline {chapter}{\numberline {5}Kết luận và công việc tiếp theo}{13}{chapter.5}%
-\contentsline {section}{\numberline {5.1}Kết luận sơ bộ}{13}{section.5.1}%
-\contentsline {section}{\numberline {5.2}Công việc cần hoàn tất}{13}{section.5.2}%
+\contentsline {section}{\numberline {4.7}Khả năng mở rộng trên đồ thị tổng hợp (E7)}{12}{section.4.7}%
+\contentsline {section}{\numberline {4.8}Dữ liệu SNAP (E8)}{13}{section.4.8}%
+\contentsline {section}{\numberline {4.9}Độ ổn định thứ hạng theo damping (E9)}{14}{section.4.9}%
+\contentsline {chapter}{\numberline {5}Kết luận và công việc tiếp theo}{15}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Kết luận sơ bộ}{15}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Công việc cần hoàn tất}{15}{section.5.2}%

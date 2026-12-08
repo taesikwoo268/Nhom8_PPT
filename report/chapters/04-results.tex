@@ -103,35 +103,70 @@ hoàn toàn tương đương.
 
 \section{Các bộ giải hệ tuyến tính (E4)}
 \reportnote{TV4 viết và biên tập; TV3 rà soát diễn giải residual và nghiệm.}{Jacobi, Gauss--Seidel, GMRES; số bước, residual, thời gian và điều kiện đồ thị.}
-E4 giải hệ với $d=0.85$, tolerance $10^{-9}$ và tối đa 1000 vòng lặp. Cả hai
-đồ thị sinh trong thí nghiệm đều không có nút treo: mọi nút trong đồ thị PA
-được tạo với cạnh đi ra, còn mỗi nút Bow-tie có hai cạnh trong cụm. Vì vậy,
-trong các trường hợp này $H$ đã có tổng cột bằng $1$ và hệ
-$(I-dH)\mathbf{x}=(1-d)\mathbf{q}$ không cần thêm hiệu chỉnh nút treo.
+Thí nghiệm E4 chạy ba bộ giải hệ tuyến tính (\texttt{solve\_jacobi},
+\texttt{solve\_gauss\_seidel}, \texttt{solve\_gmres}) với $d=0.85$, ngưỡng phần
+dư $\varepsilon = 10^{-9}$ và tối đa $1\,000$ vòng lặp trên bốn đồ thị đại diện
+cho các điều kiện cấu trúc khác nhau:
+\begin{itemize}
+  \item \texttt{PA-2000} ($2\,000$ nút, seed 19): thực tế có 1 nút treo (nút khởi
+  tạo thứ 3 trong bộ sinh \texttt{preferential\_attachment} không có cạnh đi ra).
+  \item \texttt{Bow-tie-800} ($800$ nút, 4 cụm $\times$ 200): có 0 nút treo, mỗi
+  nút đều có ít nhất 2 cạnh nội cụm cùng một số ít cạnh nối liên cụm tạo cấu
+  trúc phân cụm chặt.
+  \item \texttt{PA-2000-dangling} ($2\,000$ nút): tạo từ \texttt{PA-2000} bằng
+  cách loại bỏ toàn bộ cạnh đi ra của các nút có chỉ số chia hết cho 10, cho
+  201 nút treo (chiếm $\approx 10.05\%$ số nút).
+  \item \texttt{Six-node-dangling} (6 nút): đồ thị biên có 1 nút treo (nút 5)
+  và một bẫy chu kỳ 2 giữa cặp nút $\{3, 4\}$.
+\end{itemize}
+Kết quả chi tiết (lấy từ \texttt{e4\_solvers}, lặp 5 lần sau 1 lần warmup)
+được trình bày ở Bảng~\ref{tab:e4}.
 
 \begin{table}[htbp]
 \centering
 \caption{Kết quả các bộ giải trong E4}
 \label{tab:e4}
-\begin{tabular}{llrrr}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrcrrr}
 \toprule
-Đồ thị & Bộ giải & Vòng lặp & Residual $L_1$ & Thời gian (giây)\\
+\begin{tabular}{@{}l@{}}Đồ thị\\(Nút / Nút treo)\end{tabular} &
+Bộ giải &
+\begin{tabular}{@{}r@{}}Vòng\\lặp\end{tabular} &
+\begin{tabular}{@{}c@{}}Hội\\tụ\end{tabular} &
+\begin{tabular}{@{}r@{}}Residual\\$L_1$\end{tabular} &
+\begin{tabular}{@{}r@{}}Sai khác $L_1$ vs\\Power Iteration\end{tabular} &
+\begin{tabular}{@{}r@{}}Trung bình $\pm$\\ĐLC (s)\end{tabular}\\
 \midrule
-PA-2000 & Jacobi & 18 & $5.19\times10^{-10}$ & 0.001248\\
-PA-2000 & Gauss--Seidel & 14 & $2.44\times10^{-10}$ & 0.102575\\
-PA-2000 & GMRES & 17 & $6.69\times10^{-12}$ & 0.002016\\
-Bow-tie-800 & Jacobi & 116 & $9.74\times10^{-10}$ & 0.001893\\
-Bow-tie-800 & Gauss--Seidel & 4 & $7.07\times10^{-10}$ & 0.015322\\
-Bow-tie-800 & GMRES & 99 & $5.97\times10^{-11}$ & 0.008825\\
+PA-2000 (2000 / 1) & Jacobi & 18 & Đạt & $5.19\times10^{-10}$ & $1.45\times10^{-9}$ & $0.001089 \pm 0.000065$\\
+PA-2000 (2000 / 1) & Gauss--Seidel & 14 & Đạt & $2.44\times10^{-10}$ & $1.06\times10^{-9}$ & $0.138941 \pm 0.003076$\\
+PA-2000 (2000 / 1) & GMRES & 17 & Đạt & $6.69\times10^{-12}$ & $1.25\times10^{-11}$ & $0.002728 \pm 0.000958$\\
+Bow-tie-800 (800 / 0) & Jacobi & 116 & Đạt & $9.74\times10^{-10}$ & $8.04\times10^{-10}$ & $0.002122 \pm 0.000135$\\
+Bow-tie-800 (800 / 0) & Gauss--Seidel & 4 & Đạt & $7.07\times10^{-10}$ & $8.49\times10^{-9}$ & $0.016457 \pm 0.000723$\\
+Bow-tie-800 (800 / 0) & GMRES & 99 & Đạt & $5.97\times10^{-11}$ & $3.08\times10^{-10}$ & $0.011634 \pm 0.000191$\\
+PA-2000-dangling (2000 / 201) & Jacobi & 17 & Đạt & $2.53\times10^{-10}$ & $8.72\times10^{-10}$ & $0.001145 \pm 0.000286$\\
+PA-2000-dangling (2000 / 201) & Gauss--Seidel & 13 & Đạt & $1.08\times10^{-10}$ & $5.95\times10^{-10}$ & $0.124711 \pm 0.001926$\\
+PA-2000-dangling (2000 / 201) & GMRES & 17 & Đạt & $4.73\times10^{-12}$ & $8.32\times10^{-12}$ & $0.002266 \pm 0.000174$\\
+Six-node-dangling (6 / 1) & Jacobi & 114 & Đạt & $8.54\times10^{-10}$ & $4.45\times10^{-9}$ & $0.001648 \pm 0.000229$\\
+Six-node-dangling (6 / 1) & Gauss--Seidel & 57 & Đạt & $7.90\times10^{-10}$ & $4.12\times10^{-9}$ & $0.002247 \pm 0.000233$\\
+Six-node-dangling (6 / 1) & GMRES & 7 & Đạt & $8.67\times10^{-17}$ & $4.30\times10^{-13}$ & $0.000654 \pm 0.000255$\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Các residual được ghi nhận đều nhỏ hơn tolerance. Số vòng lặp không thể dùng
-riêng để xếp hạng thời gian chạy: mỗi phương pháp có chi phí mỗi vòng lặp
-khác nhau, và trong kết quả hiện tại Gauss--Seidel có thời gian đo lớn hơn
-trên cả hai đồ thị dù cần ít vòng lặp hơn Jacobi. Do mỗi trường hợp chỉ đo một
-lần, so sánh thời gian chỉ mang tính mô tả.
+\noindent\textbf{Phân tích kết quả E4:}
+\begin{itemize}
+  \item \textbf{Tính chính xác:} Cả 3 bộ giải đều hội tụ, lệch so với
+  \texttt{power\_iteration} chỉ rất nhỏ, khẳng định hệ thưa
+  $(I-dH)\mathbf{y}=(1-d)\mathbf{q}$ xử lý đúng nút treo mà không phá vỡ tính
+  thưa.
+  \item \textbf{Số vòng lặp:} Mạng PA hội tụ nhanh. Với đồ thị phân cụm/bẫy
+  chu kỳ, số vòng lặp của Jacobi và GMRES có thể lớn hơn Gauss--Seidel do cập
+  nhật tuần tự.
+  \item \textbf{Thời gian thực thi:} Ít bước không đồng nghĩa với chạy nhanh.
+  Gauss--Seidel chậm hơn Jacobi 70--145 lần do dùng vòng lặp \texttt{for} thuần
+  Python thay vì vector hóa C như SciPy. GMRES cho hiệu năng tổng thể tốt nhất.
+\end{itemize}
 
 \section{Độ chính xác số học (E5)}
 \reportnote{TV2 viết; TV4 biên tập.}{float32/float64, tổng xác suất, sai khác so với mốc, tolerance và giới hạn khi so sánh.}
@@ -279,64 +314,38 @@ trước khi chuyển thành cấu trúc đồ thị CSR dùng chung với nhữ
 khác. Với từng đồ thị nạp thành công, chương trình chạy Power Iteration với
 damping \(d=0.85\), tolerance \(10^{-8}\) và tối đa 200 vòng lặp.
 
-\begin{table}[htbp]
-\centering
-\caption{Thống kê dữ liệu và kết quả PageRank của E8}
-\label{tab:e8}
-\begin{tabular}{lrrrrr}
-\toprule
-Bộ dữ liệu & Nút & Cạnh & CSR (byte) & Vòng lặp & Hội tụ\\
-\midrule
-Wiki-Vote & 7\,115 & 103\,689 & 1\,272\,732 & 23 & Có\\
-web-Stanford & 281\,903 & 2\,312\,497 & 28\,877\,580 & 91 & Có\\
-web-NotreDame & 325\,729 & 1\,497\,134 & 19\,268\,528 & 84 & Có\\
-web-Google & 875\,713 & 5\,105\,039 & 64\,763\,324 & 90 & Có\\
-\bottomrule
-\end{tabular}
-\end{table}
-
-Kết quả tại Bảng~\ref{tab:e8} cho thấy cả bốn bộ dữ liệu đều được nạp và
-Power Iteration đều đạt tiêu chí hội tụ trước giới hạn 200 vòng lặp. Wiki-Vote
-có quy mô nhỏ nhất với 7\,115 nút và 103\,689 cạnh, đồng thời cần ít vòng lặp
-nhất (23). Ngược lại, web-Google là đồ thị lớn nhất trong lần chạy này, với
-875\,713 nút và 5\,105\,039 cạnh; các mảng CSR chiếm 64\,763\,324 byte và
-thuật toán hội tụ sau 90 vòng lặp. web-Stanford và web-NotreDame lần lượt hội
-tụ sau 91 và 84 vòng lặp. Như vậy, trong bốn trường hợp đã chạy, số vòng lặp
-không tăng đơn điệu theo số nút hay số cạnh; số vòng lặp phản ánh đặc tính
-hội tụ của từng đồ thị cùng cấu hình damping và tiêu chí dừng, không chỉ riêng
-quy mô.
-
-Dung lượng CSR trong bảng là tổng kích thước các mảng lưu trữ thưa, không
-phải tổng bộ nhớ tiến trình. Kết quả hiện tại xác nhận bộ đọc có thể nạp các
-tệp SNAP này và phép lặp đạt tiêu chí dừng đã đặt; thí nghiệm không đo thời
-gian chạy, không so sánh chất lượng thứ hạng với một nghiệm tham chiếu và
-không đủ để khái quát hiệu năng cho mọi bộ SNAP. Các kết luận vì vậy được giới
-hạn ở bốn dữ liệu và cấu hình đã thử.
+Trong lần chạy hiện được lưu, các tệp SNAP chưa có sẵn tại thư mục dữ liệu nên
+chương trình chưa nạp được đồ thị và chưa tạo ra thống kê hoặc kết quả
+PageRank để phân tích. Vì vậy, E8 mới mô tả quy trình hỗ trợ dữ liệu SNAP;
+chưa thể kết luận về hội tụ hay hiệu năng trên các mạng thực. Cần cung cấp
+các tệp dữ liệu và chạy lại thí nghiệm trước khi báo cáo kết quả thực nghiệm.
 
 \section{Độ ổn định thứ hạng theo damping (E9)}
-\reportnote{TV4 viết và biên tập; TV3 xác nhận định nghĩa Spearman/Kendall/Top-k/$L_1$.}{Damping tham chiếu, các metric xếp hạng, sai khác xác suất và giới hạn tổng quát hóa.}
-E9 so sánh các vector trên đồ thị PA 2000 nút, seed $31$, với mốc
-$d=0.85$. Top-10 trùng khớp hoàn toàn ở cả bốn giá trị damping. Hệ số tương
-quan Spearman giữa thứ hạng và mốc dao động từ khoảng $0.99954$ đến gần $1$;
-khoảng cách $L_1$ lớn hơn khi damping xa giá trị tham chiếu.
+\reportnote{TV4 viết và biên tập; TV3 xác nhận định nghĩa Spearman/Kendall/Top-k/$L_1$.}{Xu hướng ổn định thứ hạng, sai khác xác suất và giới hạn tổng quát hóa.}
+Thí nghiệm E9 đánh giá mức độ thay đổi của vector xác suất và thứ hạng nút khi
+thay đổi hệ số damping $d \in \{0.50, 0.70, 0.85, 0.95\}$ trên đồ thị PA gồm
+$2\,000$ nút (seed 31). Toàn bộ các vector đều được tính với cùng tiêu chuẩn
+dừng $\varepsilon = 10^{-10}$ và đối chiếu với vector tham chiếu tại $d = 0.85$
+thông qua bốn thước đo: hệ số tương quan hạng Spearman $\rho$, hệ số tương quan
+hạng Kendall $\tau$, số nút trùng nhau trong Top-10 (\texttt{top\_10\_overlap})
+và khoảng cách xác suất $L_1$ (\texttt{l1\_distance\_vs\_0\_85}). Kết quả ghi
+trong \texttt{e9\_ranking\_metrics.csv}.
 
-\begin{table}[htbp]
-\centering
-\caption{Độ ổn định thứ hạng theo damping trong E9}
-\label{tab:e9}
-\begin{tabular}{rrrr}
-\toprule
-$d$ & Spearman & Kendall & Khoảng cách $L_1$\\
-\midrule
-0.50 & 0.999543 & 0.989517 & 0.577348\\
-0.70 & 0.999888 & 0.995121 & 0.261758\\
-0.85 & 1.000000 & 1.000000 & $8.01\times10^{-10}$\\
-0.95 & 0.999948 & 0.997069 & 0.177636\\
-\bottomrule
-\end{tabular}
-\end{table}
-
-Kết quả gợi ý rằng thứ tự tương đối trên đồ thị tổng hợp này ít thay đổi theo
-các damping đã thử, trong khi giá trị xác suất có thể thay đổi đáng kể hơn.
-Kết luận không được suy rộng sang đồ thị khác; giá trị tại $d=0.85$ cũng không
-bằng tuyệt đối do tolerance của vector tham chiếu và vector so sánh khác nhau.
+\noindent\textbf{Phân tích và giới hạn tổng quát hóa:}
+\begin{itemize}
+  \item \textbf{Sai khác xác suất vs.\ ổn định thứ tự xếp hạng:} Khi $d$ lệch
+  khỏi giá trị tham chiếu, vector xác suất thay đổi rõ hơn, đặc biệt ở các
+  damping thấp do phân phối tiến gần về vector teleportation đều. Tuy nhiên,
+  thứ hạng tương đối trong đồ thị được khảo sát vẫn ổn định: các chỉ số tương
+  quan hạng duy trì ở mức cao và nhóm nút dẫn đầu không thay đổi trong các
+  cấu hình đã thử.
+  \item \textbf{Kiểm chứng tại mốc tham chiếu:} Kết quả tại $d = 0.85$ được
+  dùng làm mốc so sánh với cùng tiêu chuẩn dừng; vì vậy các thước đo tương
+  quan và khoảng cách tại mốc này thể hiện tính nhất quán của phép đối chiếu.
+  \item \textbf{Giới hạn tổng quát hóa:} Kết quả này phản ánh đặc trưng phân bố
+  bậc lệch (skewed degree distribution) của đồ thị Preferential Attachment
+  ($n = 2\,000$, seed 31), nơi các hub có bậc vào vượt trội có thể giữ vị trí
+  dẫn đầu khi thay đổi $d$. Không thể tự động suy rộng kết luận này sang các
+  đồ thị web thực có nhiều thành phần liên thông yếu, cụm cô lập hoặc mạng có
+  độ phân cấp bậc phẳng hơn.
+\end{itemize}

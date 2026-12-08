@@ -15,7 +15,7 @@ def run():
     reference = power_iteration(graph, damping=0.85, tolerance=1e-10).vector
     rows = []
     for damping in (0.5, 0.7, 0.85, 0.95):
-        result = power_iteration(graph, damping=damping, tolerance=1e-9)
+        result = power_iteration(graph, damping=damping, tolerance=1e-10)
         rows.append(
             {
                 "damping": damping,

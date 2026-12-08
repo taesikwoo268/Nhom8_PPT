@@ -1,33 +1,56 @@
-\chapter{Kết luận và công việc tiếp theo}
+\chapter{Kết luận}
 \reportnote{TV4 viết và biên tập; các thành viên xác nhận kết luận liên quan phần mình bàn giao.}{Trả lời mục tiêu, kết quả chính có bằng chứng, hạn chế và hướng tiếp theo; không đưa kết luận vượt dữ liệu.}
 
-\section{Kết luận sơ bộ}
+\section{Tính đúng đắn của cài đặt ma trận thưa CSR và xử lý nút treo (Mục tiêu 1 và 2)}
 \reportnote{TV4 viết và biên tập; TV1–TV3 kiểm tra tính chính xác kết quả được tổng hợp.}{Tổng hợp ngắn gọn các phát hiện đã xác nhận và giới hạn của từng thí nghiệm.}
-Các kết quả hiện có minh họa được việc tính PageRank bằng phương pháp lũy
-thừa, sự phù hợp của phép nhân CSR với phép tính dense trên các đồ thị nhỏ,
-xu hướng tăng số bước lặp khi damping tăng và khả năng lưu trữ thưa trên các
-đồ thị tổng hợp đã thử. Thí nghiệm độ ổn định thứ hạng cho thấy Top-10 không
-đổi trên một đồ thị PA cụ thể với các damping được khảo sát.
+Trên đồ thị nhỏ ở E1, kết quả Power Iteration phù hợp sát với nghiệm tham chiếu
+tính bằng trị riêng, cho thấy hai cách tính nhất quán trong trường hợp kiểm thử
+này. Ở E6, khi tắt teleportation, tổng khối lượng xác suất được bảo toàn nhưng
+sai khác giữa các bước vẫn còn do đồ thị có cấu trúc chu kỳ. Đây là minh họa
+cho hành vi của đồ thị đang xét, không phải kết luận rằng mọi đồ thị đều cần
+teleportation để hội tụ. Trong E2, số bước hội tụ có xu hướng tăng khi damping
+tiến gần 1; xu hướng này xuất hiện với cả hai kiểu khởi tạo được khảo sát.
 
-Những nhận xét này chỉ áp dụng cho cấu hình thí nghiệm đã nêu. E4 chưa kiểm
-thử đồ thị có nút treo; E5 dùng tolerance khác nhau; phép đo thời gian chưa
-lặp; E8 chưa có dữ liệu mạng thực. Vì vậy, các mục này cần được xử lý trước
-khi xem báo cáo là bản kết luận cuối cùng.
+\section{Hiệu quả bộ nhớ, độ chính xác số học và khả năng mở rộng (Mục tiêu 3)}
+Ở E3, CSR sử dụng bộ nhớ hiệu quả hơn ma trận dense trong các cấu hình đã thử,
+đồng thời kết quả sau cùng số bước lặp gần như tương đương. Tuy nhiên, cách đo
+thời gian giữa hai nhánh không hoàn toàn giống nhau, nên chưa thể dùng kết quả
+này để kết luận riêng về tốc độ nhân ma trận.
 
-\section{Công việc cần hoàn tất}
-\reportnote{TV4 viết và biên tập; cả nhóm thống nhất các đầu việc còn thiếu trước khi nộp.}{Dữ liệu/thông tin cần bổ sung, phép đo cần chạy lại và bước kiểm tra cuối.}
-\begin{enumerate}
-  \item Bổ sung họ tên, mã số sinh viên, thông tin học phần, giảng viên và
-  quy định định dạng chính thức của đơn vị đào tạo.
-  \item Bổ sung kiểm thử bộ giải trên đồ thị có nút treo và đối chiếu nghiệm
-  với Power Iteration.
-  \item Bổ sung cấu hình máy, phiên bản Python và thư viện; lặp các benchmark
-  thời gian và báo cáo cách tổng hợp số đo.
-  \item Thiết kế lại E5 với tiêu chí so sánh sai số tương đương; cân nhắc bổ
-  sung phép đo thời gian.
-  \item Tải dữ liệu SNAP theo yêu cầu học phần (nếu có), ghi nguồn dữ liệu và
-  cập nhật E8; bổ sung tài liệu tham khảo chuyên sâu và trích dẫn theo chuẩn
-  được yêu cầu.
-  \item Biên dịch bằng trình biên dịch LaTeX phù hợp với template chính thức,
-  rồi kiểm tra tham chiếu, bố cục bảng/hình và danh mục tài liệu.
-\end{enumerate}
+Ở E5, cả \texttt{float32} và \texttt{float64} đều đạt tiêu chí hội tụ. Kết quả
+\texttt{float32} có sai khác nhỏ so với mốc \texttt{float64}, nhưng hai kiểu dữ
+liệu dùng tolerance khác nhau; vì vậy, số bước lặp không thể dùng để so sánh
+trực tiếp hiệu năng. Thí nghiệm cũng chưa đo thời gian chạy.
+
+Ở E7, các cấu hình đều hội tụ trong giới hạn đặt ra. Dung lượng CSR và thời
+gian tính toán tăng theo quy mô đồ thị, trong khi số bước lặp tăng tương đối
+nhẹ. Do mỗi cấu hình chỉ được đo một lần và chưa ghi nhận cấu hình phần cứng,
+đây chỉ là nhận xét định tính trên các đồ thị đã thử.
+
+E8 hiện chưa có kết quả thực nghiệm để báo cáo: trong lần chạy được lưu, các
+bộ dữ liệu SNAP chưa được nạp. Vì vậy, chưa thể kết luận về khả năng hội tụ, bộ
+nhớ hoặc thời gian trên các mạng thực; cần cung cấp dữ liệu và chạy lại thí
+nghiệm trước.
+
+\section{Tương đương nghiệm của bộ giải hệ tuyến tính và ổn định thứ hạng (Mục tiêu 4)}
+Trong E4, Jacobi, Gauss--Seidel và GMRES đều hội tụ trên các đồ thị có cấu trúc
+khác nhau, gồm cả trường hợp có nút treo. Nghiệm sau chuẩn hóa nhìn chung gần
+với kết quả Power Iteration. Số bước lặp và thời gian phụ thuộc cả đồ thị lẫn
+cách cài đặt; đặc biệt, không nên dựa vào thời gian của phiên bản Gauss--Seidel
+viết bằng vòng lặp Python để kết luận về hiệu năng nội tại của thuật toán.
+
+Trong E9, trên đồ thị PA được khảo sát, các chỉ số tương quan thứ hạng duy trì
+ở mức cao và nhóm nút dẫn đầu ổn định giữa các giá trị damping đã thử. Tuy vậy,
+vector xác suất có thể thay đổi rõ hơn khi damping thấp. Kết quả này chỉ phản
+ánh đồ thị tổng hợp cụ thể, không bảo đảm thứ hạng sẽ ổn định tương tự trên mọi
+mạng.
+
+\section{Giới hạn của các thí nghiệm}
+E1 chỉ kiểm tra một đồ thị nhỏ. E2 mới khảo sát một số giá trị damping, hai kiểu
+khởi tạo và một tolerance. E3 giới hạn ở các đồ thị quy mô vừa và phép đo thời
+gian chưa tách riêng các công đoạn. E4 chịu ảnh hưởng của cách cài đặt từng bộ
+giải và môi trường chạy. E5 dùng tolerance khác nhau giữa hai kiểu số học nên
+chưa phải phép so sánh hiệu năng cùng điều kiện. E6 chỉ quan sát một vệt lặp
+hữu hạn, không thay thế phân tích phổ. E7 mới đo một lượt trên mỗi cấu hình,
+còn E8 chưa có dữ liệu SNAP được nạp. Cuối cùng, E9 chỉ khảo sát một đồ thị PA;
+không nên suy rộng các nhận xét về thứ hạng sang những loại mạng khác.

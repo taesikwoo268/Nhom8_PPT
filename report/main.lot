@@ -2,14 +2,17 @@
 \addvspace {10\p@ }
 \addvspace {10\p@ }
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {3.1}{\ignorespaces Tóm tắt cấu hình thí nghiệm theo mã nguồn}}{7}{table.3.1}%
+\contentsline {table}{\numberline {3.1}{Tóm tắt thiết kế và tiêu chí đánh giá các thí nghiệm E1--E9}}{6}{table.3.1}%
 \addvspace {10\p@ }
 \contentsline {table}{\numberline {4.1}{\ignorespaces PageRank theo hai phương pháp trên đồ thị sáu nút}}{8}{table.4.1}%
-\contentsline {table}{\numberline {4.2}{\ignorespaces Số vòng lặp và sai khác bước cuối của E2}}{9}{table.4.2}%
-\contentsline {table}{\numberline {4.3}{\ignorespaces Dung lượng và thời gian của phép đo dense/CSR E3}}{10}{table.4.3}%
-\contentsline {table}{\numberline {4.4}{\ignorespaces Kết quả các bộ giải trong E4}}{10}{table.4.4}%
-\contentsline {table}{\numberline {4.5}{\ignorespaces Sai khác L1 giữa hai vectơ liên tiếp trong E6 tại $d=1$}}{12}{table.4.5}%
-\contentsline {table}{\numberline {4.6}{\ignorespaces Quy mô đồ thị và kết quả Power Iteration trong E7}}{13}{table.4.6}%
-\contentsline {table}{\numberline {4.7}{\ignorespaces Thống kê dữ liệu và kết quả PageRank của E8}}{13}{table.4.7}%
-\contentsline {table}{\numberline {4.8}{\ignorespaces Độ ổn định thứ hạng theo damping trong E9}}{14}{table.4.8}%
+\contentsline {table}{\numberline {4.2}{\ignorespaces Số vòng lặp và sai khác bước cuối của E2}}{8}{table.4.2}%
+\contentsline {table}{\numberline {4.3}{\ignorespaces Dung lượng bộ nhớ của hai biểu diễn trong E3}}{9}{table.4.3}%
+\contentsline {table}{\numberline {4.4}{\ignorespaces Thời gian trung vị của 10 bước nhân và sai khác kết quả trong E3}}{10}{table.4.4}%
+\contentsline {table}{\numberline {4.5}{\ignorespaces Kết quả các bộ giải trong E4}}{10}{table.4.5}%
+\contentsline {table}{\numberline {4.6}{\ignorespaces Kết quả nạp và chạy PageRank trên các bộ dữ liệu SNAP (E8)}}{11}{table.4.6}%
 \addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {A.1}{\ignorespaces \texttt {float32} và \texttt {float64} ở cùng tolerance trong E5}}{15}{table.A.1}%
+\contentsline {table}{\numberline {A.2}{\ignorespaces Độ lệch $|\DOTSB \sum@ \slimits@ _i x_i-1|$ theo số bước trong E5}}{16}{table.A.2}%
+\contentsline {table}{\numberline {A.3}{\ignorespaces Sai khác L1 giữa hai vectơ liên tiếp trong E6 tại $d=1$}}{16}{table.A.3}%
+\contentsline {table}{\numberline {A.4}{\ignorespaces Quy mô đồ thị và kết quả Power Iteration trong E7}}{17}{table.A.4}%

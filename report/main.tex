@@ -3,10 +3,12 @@
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs}
 \usepackage{graphicx}
-\usepackage{geometry}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{longtable}
 \usepackage[utf8]{inputenc}
 \usepackage[T5]{fontenc}
 \usepackage[vietnamese]{babel}
+\usepackage{indentfirst}
 \usepackage{hyperref}
 
 \renewcommand{\chaptername}{Chương}
@@ -18,13 +20,6 @@
 \renewcommand{\tablename}{Bảng}
 \renewcommand{\bibname}{Tài liệu tham khảo}
 \renewcommand{\appendixname}{Phụ lục}
-
-\newcommand{\reportnote}[2]{%
-  \par\small
-  \noindent\textbf{Phụ trách viết/chỉnh sửa:} #1\par
-  \noindent\textbf{Nội dung cần có:} #2\par
-  \normalsize\medskip
-}
 
 \begin{document}
 
@@ -45,6 +40,8 @@
 \input{chapters/03-methodology}
 \input{chapters/04-results}
 \input{chapters/05-conclusion}
+\appendix
+\input{appendix}
 \input{references}
 
 \end{document}

@@ -1,8 +1,6 @@
 \chapter{Cơ sở lý thuyết}
-\reportnote{TV3 viết; TV4 biên tập; TV1 đối chiếu quy ước ma trận và TV2 đối chiếu cài đặt.}{Mô hình Markov, ma trận Google, vector PageRank, hội tụ và hệ tuyến tính; mọi ký hiệu phải nhất quán với mã nguồn.}
 
 \section{Đồ thị và ma trận liên kết}
-\reportnote{TV3 viết; TV4 biên tập; TV1 kiểm tra quy ước $H[\text{target},\text{source}]$.}{Định nghĩa đồ thị, bậc ra, ma trận $H$ và cách biểu diễn nút treo.}
 Xét đồ thị có hướng $G=(V,E)$ gồm $n$ nút. Trong dự án, ma trận liên kết $H$
 được lưu theo quy ước
 \[
@@ -17,7 +15,6 @@ cột nguồn; mỗi cột ứng với nút không treo có tổng bằng $1$. C
 (nút có bậc ra bằng $0$) là cột không.
 
 \section{Toán tử Google và nút treo}
-\reportnote{TV3 viết; TV4 biên tập; TV2 đối chiếu công thức với \texttt{google\_matvec}.}{Vector teleportation, hiệu chỉnh khối lượng nút treo, công thức toán tử và phép nhân dạng thưa.}
 Gọi $\mathbf{q}$ là vector sở thích teleportation, được chuẩn hóa để
 $\mathbf{1}^{T}\mathbf{q}=1$, và $\mathbf{z}$ là vector chỉ báo nút treo:
 $z_j=1$ nếu $j$ là nút treo, ngược lại $z_j=0$. Ma trận chuyển trạng thái đã
@@ -43,8 +40,8 @@ $\bigl(d\,\mathbf{z}^{T}\mathbf{x}+(1-d)\mathbf{1}^{T}\mathbf{x}\bigr)
 phân phối lại theo $\mathbf{q}$.
 
 \section{Vector PageRank và phương pháp lũy thừa}
-\reportnote{TV3 viết; TV4 biên tập; TV2 đối chiếu tiêu chuẩn dừng với \texttt{power\_iteration}.}{Bài toán vector riêng, công thức lặp, tolerance và cận hậu nghiệm; phân biệt sai khác bước với sai số thật.}
-Vector PageRank $\boldsymbol{\pi}$ là vector xác suất dừng thỏa mãn
+Theo Langville và Meyer \cite{langville2006}, vector PageRank
+$\boldsymbol{\pi}$ là vector xác suất dừng thỏa mãn các điều kiện:
 \[
   \mathcal{G}\boldsymbol{\pi}=\boldsymbol{\pi},
   \qquad
@@ -96,7 +93,6 @@ cần báo cáo đồng thời sai khác giữa hai bước, cận hậu nghiệ
 nghiệm tham chiếu thay vì xem chúng là cùng một đại lượng.
 
 \section{Dạng hệ tuyến tính và trường hợp $d=1$}
-\reportnote{TV3 viết và biên tập với TV4.}{Dạng hệ tuyến tính có hiệu chỉnh nút treo và điều kiện hội tụ/chu kỳ khi $d=1$.}
 Khi $d<1$, phương trình điểm bất động tương đương hệ
 \[
   (I-dP)\boldsymbol{\pi}=(1-d)\mathbf{q}.

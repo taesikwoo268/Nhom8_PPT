@@ -1,8 +1,6 @@
 \chapter{Kết quả và thảo luận}
-\reportnote{TV4 tổng hợp và biên tập; các thành viên viết, xác nhận kết quả thuộc thí nghiệm mình phụ trách.}{Kết quả đo thực tế E1–E9, bảng/hình, diễn giải bám sát số liệu và giới hạn; không dùng số liệu dự kiến.}
 
 \section{Đối chiếu nghiệm trên đồ thị nhỏ (E1)}
-\reportnote{TV3 viết; TV4 biên tập.}{So sánh vector Power Iteration với eigen-reference, tolerance, sai số và phạm vi kiểm chứng.}
 E1 dùng đồ thị sáu nút, damping mặc định $d=0.85$, tolerance
 $10^{-12}$ và tối đa 2000 vòng lặp. Vector do Power Iteration và vector riêng
 trội tham chiếu khớp đến sai khác $L_1$ xấp xỉ
@@ -33,7 +31,6 @@ trong trường hợp được khảo sát, nhưng không thay thế kiểm th�
 trúc đồ thị hoặc chứng minh độ chính xác cho mọi đầu vào.
 
 \section{Ảnh hưởng của damping đến hội tụ (E2)}
-\reportnote{TV3 viết; TV4 biên tập.}{Damping, số vòng lặp, sai khác cuối, hình hội tụ và giải thích xu hướng theo hệ số co.}
 Trên đồ thị preferential-attachment gồm 2000 nút (seed $7$), tolerance
 $10^{-8}$, E2 khảo sát bốn giá trị damping và hai vector khởi tạo: phân phối
 đều (uniform) và vector one-hot tại nút $0$. Số vòng lặp tăng khi $d$ tiến gần
@@ -74,16 +71,15 @@ cụ thể của thí nghiệm; không nên suy rộng thành kết luận cho m
 \end{figure}
 
 \section{Dense và CSR (E3)}
-\reportnote{TV2 viết; TV4 biên tập.}{Kích thước đồ thị, bộ nhớ, thời gian, sai khác kết quả và tính công bằng của phép đo dense/CSR.}
 E3 so sánh hai cách thực hiện 10 bước nhân ma trận Google với vector trên đồ thị
 preferential-attachment (seed $17$, $d=0.85$), với $N$ từ 100 đến 5000 nút.
 Nhánh dense lưu ma trận Google đầy đủ $N\times N$ kiểu \texttt{float64}; nhánh CSR chỉ lưu ma
 trận liên kết thưa $H$ và xử lý nút treo cùng thành phần dịch chuyển ngẫu nhiên bằng
 phép tính không tạo ma trận (matrix-free). Cả hai nhánh chỉ nhân ma trận, không chuẩn hóa vector.
-Mỗi cấu hình được đo 15 lần sau một lần chạy khởi động không tính giờ, bảng báo cáo
+Mỗi cấu hình được đo 15 lần sau một lần chạy khởi động không tính giờ; bảng báo cáo
 trung vị. Thời gian dựng ma trận dense được đo riêng và không cộng vào thời gian 10 bước.
-Môi trường đo (Intel Core Ultra 7 155H, 15.58~GiB RAM, Windows 11, Python 3.14.4,
-NumPy 2.5.4, SciPy 1.18.1) được lưu trong \texttt{environment.csv}.
+Môi trường đo (Intel Core i5-1235U, 15.69~GiB RAM, Windows 11, Python 3.13.13,
+NumPy 2.3.5, SciPy 1.16.3) được lưu trong \texttt{environment.csv}.
 
 \begin{table}[htbp]
 \centering
@@ -115,39 +111,41 @@ Dung lượng CSR là tổng kích thước thực của ba mảng \texttt{data}
 \toprule
 Nút & Dựng dense (ms) & Dense (ms) & CSR (ms) & Dense/CSR & Sai khác $L_1$\\
 \midrule
-100 & 0.012 & 0.016 & 0.129 & 0.12 & $3.0\times10^{-16}$\\
-500 & 0.96 & 0.169 & 0.153 & 1.11 & $9.8\times10^{-16}$\\
-1\,000 & 4.48 & 1.52 & 0.184 & 8.2 & $3.4\times10^{-15}$\\
-2\,000 & 22.1 & 6.99 & 0.310 & 22.6 & $4.5\times10^{-15}$\\
-5\,000 & 146.3 & 66.9 & 0.519 & 128.9 & $3.5\times10^{-15}$\\
+100 & 0.019 & 0.028 & 0.260 & 0.11 & $3.0\times10^{-16}$\\
+500 & 1.283 & 0.668 & 0.301 & 2.22 & $9.8\times10^{-16}$\\
+1\,000 & 5.913 & 1.647 & 0.356 & 4.62 & $3.3\times10^{-15}$\\
+2\,000 & 29.235 & 26.811 & 0.935 & 28.7 & $4.3\times10^{-15}$\\
+5\,000 & 156.314 & 135.802 & 0.969 & 140.2 & $3.5\times10^{-15}$\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Hai nhánh cho cùng kết quả: sai khác $L_1$ sau 10 bước không vượt quá
-$4.5\times10^{-15}$ ở mọi kích thước, cùng bậc với sai số làm tròn \texttt{float64}.
-Về thời gian, dense nhanh hơn ở $N=100$ (tỷ lệ 0.12), hai nhánh xấp xỉ nhau ở $N=500$,
-và từ $N=1000$ CSR nhanh hơn rõ rệt: 8.2 lần ở $N=1000$ và 128.9 lần ở $N=5000$.
-Từ $N=100$ đến $N=5000$, thời gian của CSR tăng khoảng 4 lần còn thời gian của dense tăng
-khoảng 4260 lần. Ở $N=100$ ma trận dense nhỏ nên mỗi bước rất rẻ; thời gian CSR
-có thể chủ yếu là chi phí cố định của mỗi lần gọi phép nhân thưa và các phép vector
-bổ sung (chưa đo riêng để xác nhận).
-Riêng việc dựng ma trận dense ở $N=5000$ mất 146.3~ms, lớn hơn cả 10 bước nhân dense.
+Hai nhánh cho kết quả gần nhau: sai khác $L_1$ sau 10 bước không vượt quá
+$4.3\times10^{-15}$ ở các kích thước đã thử, cùng bậc với sai số làm tròn
+\texttt{float64}. Về thời gian của riêng 10 bước, dense nhanh hơn ở $N=100$
+(khoảng 9.3 lần); từ $N=500$ trở lên CSR nhanh hơn, lần lượt khoảng 2.2, 4.6,
+28.7 và 140.2 lần tại các kích thước đã đo. Từ $N=100$ đến $N=5000$, thời gian
+CSR tăng khoảng 3.7 lần, còn thời gian dense tăng khoảng 4\,832 lần. Việc dựng
+ma trận dense ở $N=5000$ mất 156.314~ms, lớn hơn thời gian 10 bước nhân dense
+(135.802~ms); nếu quan tâm thời gian đầu-cuối thì cần cộng riêng chi phí dựng này.
 
 Một số giới hạn cần ghi rõ. Các số liệu chỉ đo trên một máy; tỷ lệ tuyệt đối thay đổi
 theo phần cứng và phiên bản thư viện. Ở $N=5000$ độ lệch chuẩn của nhánh CSR
-($1.96$~ms) lớn hơn trung vị ($0.519$~ms) do một số lần đo chậm bất thường, vì vậy
-báo cáo dùng trung vị. Kết quả chỉ áp dụng cho đồ thị thưa với khoảng 3 cạnh mỗi nút.
+($0.642$~ms) bằng khoảng hai phần ba trung vị ($0.969$~ms), cho thấy độ biến động
+đáng kể giữa các lượt đo. Vì vậy, tỷ lệ thời gian chỉ mô tả cấu hình đã thử; kết quả
+chỉ áp dụng cho đồ thị thưa với khoảng 3 cạnh mỗi nút.
 
 \section{Các bộ giải hệ tuyến tính (E4)}
-\reportnote{TV4 viết và biên tập; TV3 rà soát diễn giải residual và nghiệm.}{Jacobi, Gauss--Seidel, GMRES; số bước, residual, thời gian và điều kiện đồ thị.}
-Thí nghiệm E4 chạy ba bộ giải hệ tuyến tính (\texttt{solve\_jacobi},
-\texttt{solve\_gauss\_seidel}, \texttt{solve\_gmres}) với $d=0.85$, ngưỡng phần
-dư $\varepsilon = 10^{-9}$ và tối đa $1\,000$ vòng lặp trên bốn đồ thị đại diện
-cho các điều kiện cấu trúc khác nhau:
+Thí nghiệm E4 so sánh ba bộ giải hệ tuyến tính Jacobi, Gauss--Seidel và GMRES
+với $d=0.85$, ngưỡng phần dư $\varepsilon = 10^{-9}$ và tối đa $1\,000$ vòng
+lặp trên bốn đồ thị đại diện cho các điều kiện cấu trúc khác nhau. Jacobi và
+Gauss--Seidel kiểm tra residual tuyệt đối theo chuẩn $L_1$; GMRES dùng tiêu
+chuẩn dừng nội bộ tương đối theo chuẩn $L_2$ và kiểm tra thêm residual $L_1$
+sau khi kết thúc. Vì vậy, số vòng và thời gian của GMRES được diễn giải như
+kết quả của cách cài đặt cụ thể, không phải so sánh cùng một phép dừng tuyệt đối:
 \begin{itemize}
-  \item \texttt{PA-2000} ($2\,000$ nút, seed 19): thực tế có 1 nút treo (nút khởi
-  tạo thứ 3 trong bộ sinh \texttt{preferential\_attachment} không có cạnh đi ra).
+  \item \texttt{PA-2000} ($2\,000$ nút, seed 19): có 1 nút treo; nút thứ 3 trong
+  quá trình sinh không có cạnh đi ra.
   \item \texttt{Bow-tie-800} ($800$ nút, 4 cụm $\times$ 200): có 0 nút treo, mỗi
   nút đều có ít nhất 2 cạnh nội cụm cùng một số ít cạnh nối liên cụm tạo cấu
   trúc phân cụm chặt.
@@ -165,7 +163,7 @@ Kết quả chi tiết (lấy từ \texttt{e4\_solvers}, lặp 5 lần sau 1 l�
 \caption{Kết quả các bộ giải trong E4}
 \label{tab:e4}
 \footnotesize
-\setlength{\tabcolsep}{4pt}
+\setlength{\tabcolsep}{2pt}
 \begin{tabular}{llrcrrr}
 \toprule
 \begin{tabular}{@{}l@{}}Đồ thị\\(Nút / Nút treo)\end{tabular} &
@@ -176,231 +174,49 @@ Bộ giải &
 \begin{tabular}{@{}r@{}}Sai khác $L_1$ vs\\Power Iteration\end{tabular} &
 \begin{tabular}{@{}r@{}}Trung bình $\pm$\\ĐLC (s)\end{tabular}\\
 \midrule
-PA-2000 (2000 / 1) & Jacobi & 18 & Đạt & $5.19\times10^{-10}$ & $1.45\times10^{-9}$ & $0.001089 \pm 0.000065$\\
-PA-2000 (2000 / 1) & Gauss--Seidel & 14 & Đạt & $2.44\times10^{-10}$ & $1.06\times10^{-9}$ & $0.138941 \pm 0.003076$\\
-PA-2000 (2000 / 1) & GMRES & 17 & Đạt & $6.69\times10^{-12}$ & $1.25\times10^{-11}$ & $0.002728 \pm 0.000958$\\
-Bow-tie-800 (800 / 0) & Jacobi & 116 & Đạt & $9.74\times10^{-10}$ & $8.04\times10^{-10}$ & $0.002122 \pm 0.000135$\\
-Bow-tie-800 (800 / 0) & Gauss--Seidel & 4 & Đạt & $7.07\times10^{-10}$ & $8.49\times10^{-9}$ & $0.016457 \pm 0.000723$\\
-Bow-tie-800 (800 / 0) & GMRES & 99 & Đạt & $5.97\times10^{-11}$ & $3.08\times10^{-10}$ & $0.011634 \pm 0.000191$\\
-PA-2000-dangling (2000 / 201) & Jacobi & 17 & Đạt & $2.53\times10^{-10}$ & $8.72\times10^{-10}$ & $0.001145 \pm 0.000286$\\
-PA-2000-dangling (2000 / 201) & Gauss--Seidel & 13 & Đạt & $1.08\times10^{-10}$ & $5.95\times10^{-10}$ & $0.124711 \pm 0.001926$\\
-PA-2000-dangling (2000 / 201) & GMRES & 17 & Đạt & $4.73\times10^{-12}$ & $8.32\times10^{-12}$ & $0.002266 \pm 0.000174$\\
-Six-node-dangling (6 / 1) & Jacobi & 114 & Đạt & $8.54\times10^{-10}$ & $4.45\times10^{-9}$ & $0.001648 \pm 0.000229$\\
-Six-node-dangling (6 / 1) & Gauss--Seidel & 57 & Đạt & $7.90\times10^{-10}$ & $4.12\times10^{-9}$ & $0.002247 \pm 0.000233$\\
-Six-node-dangling (6 / 1) & GMRES & 7 & Đạt & $8.67\times10^{-17}$ & $4.30\times10^{-13}$ & $0.000654 \pm 0.000255$\\
+PA-2000 (2000 / 1) & Jacobi & 18 & Đạt & $5.19\times10^{-10}$ & $1.45\times10^{-9}$ & $0.001959 \pm 0.000676$\\
+PA-2000 (2000 / 1) & Gauss--Seidel & 14 & Đạt & $2.44\times10^{-10}$ & $1.06\times10^{-9}$ & $0.222819 \pm 0.039424$\\
+PA-2000 (2000 / 1) & GMRES & 17 & Đạt & $6.69\times10^{-12}$ & $1.25\times10^{-11}$ & $0.002917 \pm 0.000378$\\
+Bow-tie-800 (800 / 0) & Jacobi & 116 & Đạt & $9.74\times10^{-10}$ & $8.04\times10^{-10}$ & $0.003178 \pm 0.000560$\\
+Bow-tie-800 (800 / 0) & Gauss--Seidel & 4 & Đạt & $7.07\times10^{-10}$ & $8.49\times10^{-9}$ & $0.018674 \pm 0.000535$\\
+Bow-tie-800 (800 / 0) & GMRES & 99 & Đạt & $5.97\times10^{-11}$ & $3.08\times10^{-10}$ & $0.012981 \pm 0.000442$\\
+PA-2000-dangling (2000 / 201) & Jacobi & 17 & Đạt & $2.53\times10^{-10}$ & $8.72\times10^{-10}$ & $0.001295 \pm 0.000037$\\
+PA-2000-dangling (2000 / 201) & Gauss--Seidel & 13 & Đạt & $1.08\times10^{-10}$ & $5.95\times10^{-10}$ & $0.129993 \pm 0.003196$\\
+PA-2000-dangling (2000 / 201) & GMRES & 17 & Đạt & $4.73\times10^{-12}$ & $8.32\times10^{-12}$ & $0.002190 \pm 0.000106$\\
+Six-node-dangling (6 / 1) & Jacobi & 114 & Đạt & $8.54\times10^{-10}$ & $4.45\times10^{-9}$ & $0.001508 \pm 0.000043$\\
+Six-node-dangling (6 / 1) & Gauss--Seidel & 57 & Đạt & $7.90\times10^{-10}$ & $4.12\times10^{-9}$ & $0.002152 \pm 0.000063$\\
+Six-node-dangling (6 / 1) & GMRES & 7 & Đạt & $6.94\times10^{-17}$ & $4.30\times10^{-13}$ & $0.000479 \pm 0.000040$\\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \noindent\textbf{Phân tích kết quả E4:}
 \begin{itemize}
-  \item \textbf{Tính chính xác:} Cả 3 bộ giải đều hội tụ, lệch so với
-  \texttt{power\_iteration} chỉ rất nhỏ, khẳng định hệ thưa
-  $(I-dH)\mathbf{y}=(1-d)\mathbf{q}$ xử lý đúng nút treo mà không phá vỡ tính
-  thưa.
+  \item \textbf{Tính chính xác:} Cả 3 bộ giải đều hội tụ; sau chuẩn hóa, sai khác
+  với \texttt{power\_iteration} lớn nhất là $8.49\times10^{-9}$. Bộ giải giải hệ
+  $(I-dH)\mathbf{y}=(1-d)\mathbf{q}$ rồi chuẩn hóa
+  $\mathbf{x}=\mathbf{y}/(\mathbf{1}^T\mathbf{y})$. Với phân phối đều dùng trong
+  E4, nghiệm sau chuẩn hóa tương ứng với PageRank có hiệu chỉnh nút treo; residual
+  trong bảng là $\|(I-dH)\mathbf{y}-(1-d)\mathbf{q}\|_1$ trước chuẩn hóa.
   \item \textbf{Số vòng lặp:} Mạng PA hội tụ nhanh. Với đồ thị phân cụm/bẫy
   chu kỳ, số vòng lặp của Jacobi và GMRES có thể lớn hơn Gauss--Seidel do cập
   nhật tuần tự.
   \item \textbf{Thời gian thực thi:} Ít bước không đồng nghĩa với chạy nhanh.
-  Gauss--Seidel chậm hơn Jacobi 70--145 lần do dùng vòng lặp \texttt{for} thuần
-  Python thay vì vector hóa C như SciPy. GMRES cho hiệu năng tổng thể tốt nhất.
+  Gauss--Seidel chậm hơn Jacobi khoảng 1.4--114 lần trong các cấu hình đã đo,
+  phù hợp với chi phí vòng lặp \texttt{for} thuần Python so với các phép tính
+  vector hóa. GMRES cho residual và sai khác l1 so với Power Iteration thấp nhất
+  trên tất cả các đồ thị đã thử. Tuy nhiên, không thể kết luận GMRES chạy nhanh
+  nhất tổng thể: Jacobi nhanh hơn GMRES ở ba trường hợp, còn GMRES nhanh hơn ở đồ
+  thị Six-node-dangling.
 \end{itemize}
 
-\section{Độ chính xác số học (E5)}
-\reportnote{TV2 viết; TV4 biên tập.}{float32/float64, tổng xác suất, sai khác so với mốc, tolerance và giới hạn khi so sánh.}
-E5 chạy Power Iteration trên đồ thị preferential-attachment 2000 nút (seed $23$, $d=0.85$)
-với ma trận CSR, hai kiểu dữ liệu \texttt{float32} và \texttt{float64}, cùng bốn tolerance
-$10^{-4}$, $10^{-5}$, $10^{-6}$, $10^{-7}$ cho mỗi kiểu. Mốc đối chiếu là nghiệm
-\texttt{float64} với tolerance $10^{-12}$. Ma trận được chuyển kiểu một lần trước khi đo giờ;
-thời gian là trung vị của 15 lần chạy.
-
-\begin{table}[htbp]
-\centering
-\caption{\texttt{float32} và \texttt{float64} ở cùng tolerance trong E5}
-\label{tab:e5-precision}
-\begin{tabular}{llrrr}
-\toprule
-Tolerance & Kiểu & Số vòng lặp & Sai khác $L_1$ so với mốc & Thời gian (ms)\\
-\midrule
-$10^{-4}$ & \texttt{float32} & 21 & $5.79\times10^{-5}$ & 0.920\\
-$10^{-4}$ & \texttt{float64} & 21 & $5.79\times10^{-5}$ & 0.792\\
-$10^{-5}$ & \texttt{float32} & 25 & $9.61\times10^{-6}$ & 1.010\\
-$10^{-5}$ & \texttt{float64} & 25 & $9.59\times10^{-6}$ & 0.905\\
-$10^{-6}$ & \texttt{float32} & 31 & $4.51\times10^{-7}$ & 1.212\\
-$10^{-6}$ & \texttt{float64} & 31 & $5.48\times10^{-7}$ & 1.083\\
-$10^{-7}$ & \texttt{float32} & 37 & $1.58\times10^{-7}$ & 1.405\\
-$10^{-7}$ & \texttt{float64} & 36 & $6.33\times10^{-8}$ & 1.219\\
-\bottomrule
-\end{tabular}
-\end{table}
-
-Cả tám lần chạy đều hội tụ. Với tolerance từ $10^{-4}$ đến $10^{-6}$, hai kiểu dữ liệu cần
-cùng số vòng lặp và cho sai khác so với mốc gần như bằng nhau. Ở $10^{-7}$,
-\texttt{float32} cần 37 vòng so với 36 vòng và sai khác $1.58\times10^{-7}$ đã vượt
-tolerance, gấp khoảng 2.5 lần sai khác của \texttt{float64}; mức này gần với epsilon máy của
-\texttt{float32} ($\approx1.19\times10^{-7}$, theo \cite{ieee754,goldberg1991}), nên $10^{-7}$ là giới hạn thực tế của kiểu này.
-Tổng xác suất của \texttt{float32} lệch khỏi 1 không quá $2.1\times10^{-8}$.
-Về thời gian, \texttt{float32} không nhanh hơn: trung vị lớn hơn \texttt{float64} từ
-$0.11$ đến $0.19$~ms ở mọi tolerance, và mức chênh này nhỏ hơn độ lệch chuẩn của
-\texttt{float32} ($0.27$ đến $0.71$~ms), nên chỉ có thể kết luận không thấy lợi thế về tốc độ.
-Với đồ thị 2000 nút, vector chỉ gồm 2000 phần tử nên thời gian bị chi phí gọi hàm chi phối;
-lợi thế bộ nhớ của \texttt{float32} (một nửa dung lượng) không được khảo sát ở quy mô lớn.
-
-E5 còn đo độ trôi của tổng xác suất khi lặp 1000 bước nhân thuần túy, so sánh có và không
-chuẩn hóa $L_1$ sau mỗi bước.
-
-\begin{table}[htbp]
-\centering
-\caption{Độ lệch $|\sum_i x_i-1|$ theo số bước trong E5}
-\label{tab:e5-drift}
-\begin{tabular}{llrrrr}
-\toprule
-Kiểu & Chuẩn hóa & Bước 10 & Bước 50 & Bước 1000 & $L_1$ so với mốc (bước 1000)\\
-\midrule
-\texttt{float32} & không & $3.7\times10^{-7}$ & $1.08\times10^{-6}$ & $1.08\times10^{-6}$ & $1.08\times10^{-6}$\\
-\texttt{float32} & có & $1.7\times10^{-8}$ & $2.1\times10^{-8}$ & $9.5\times10^{-9}$ & $1.22\times10^{-7}$\\
-\texttt{float64} & không & $1.3\times10^{-15}$ & $6.9\times10^{-15}$ & $9.7\times10^{-14}$ & $7.97\times10^{-13}$\\
-\texttt{float64} & có & $0$ & $0$ & $0$ & $7.82\times10^{-13}$\\
-\bottomrule
-\end{tabular}
-\end{table}
-
-Với \texttt{float32} không chuẩn hóa, độ lệch của tổng đạt $1.08\times10^{-6}$ từ bước 50 và giữ
-nguyên đến bước 1000, tức không tăng tích lũy trong 1000 bước này; sai khác so với mốc cũng
-bằng đúng mức đó. Chuẩn hóa $L_1$ đưa độ lệch xuống cỡ $10^{-8}$ và giảm sai khác so với mốc
-khoảng 9 lần ($1.22\times10^{-7}$). Với \texttt{float64}, độ lệch không chuẩn hóa tăng chậm
-đến $9.7\times10^{-14}$ ở bước 1000; sai khác so với mốc ($\approx7.8\times10^{-13}$) ở cả hai
-trường hợp bị giới hạn bởi tolerance $10^{-12}$ của chính mốc, nên không phân biệt được hai
-cách ở mức này. Các kết luận trên chỉ dựa trên một đồ thị và một seed.
-
-\section{Vệt lặp tại $d=1$ (E6)}
-\reportnote{TV1 viết; TV4 biên tập; TV3 rà soát giải thích tính chu kỳ.}{Đồ thị biên, nút treo, lớp đóng, vệt lặp $d=1$ và giới hạn của quan sát hữu hạn.}
-Thí nghiệm E6 khảo sát hành vi lặp của vectơ phân phối xác suất khi hệ số
-damping bằng $d=1$. Điểm này nằm ngoài miền của ma trận Google thông thường,
-nơi $d<1$ được sử dụng để bảo đảm thành phần teleport làm suy yếu tính chu kỳ
-của đồ thị. E6 vì vậy không xem $d=1$ là phương án tính PageRank tiêu chuẩn,
-mà dùng phép lặp ma trận liên kết đã chỉnh sửa nút treo để minh họa giới hạn
-của quá trình hội tụ khi loại bỏ hẳn teleport.
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.78\textwidth]{../results/figures/e6_edge_cases.png}
-\caption{Đồ thị kiểm thử sáu nút của thí nghiệm E6}
-\label{fig:e6_edge_cases}
-\end{figure}
-
-Đồ thị kiểm thử gồm sáu nút có nhãn từ $0$ đến $5$. Các cạnh định hướng là
-\((0,1)\), \((0,2)\), \((1,2)\), \((1,5)\), \((2,0)\), \((2,3)\), \((3,4)\)
-và \((4,3)\). Như minh họa trong Hình~\ref{fig:e6_edge_cases}, nút $5$ là nút
-treo vì không có cạnh đi ra, hai nút $3$, $4$ tạo thành lớp đóng có chu kỳ 2
-và các nút còn lại là thành phần chuyển tiếp. Trong 20 bước lặp đầu, vectơ
-khởi tạo được chọn là phân phối đều \(x^{(0)}=(1/6,\ldots,1/6)\). Mỗi bước
-mới được tính bằng
-\[
-x^{(k+1)}=Hx^{(k)}
-+x^{(k)}_{\mathrm{dangling}}\frac{\mathbf{1}}{n},
-\]
-trong đó \(x^{(k)}_{\mathrm{dangling}}\) là tổng khối lượng xác suất của nút
-treo và \(n=6\). Phép cộng hạng này phân phối khối lượng của nút treo đều cho
-mọi nút, do $d=1$ và không có thành phần teleport riêng.
-
-\begin{table}[htbp]
-\centering
-\caption{Sai khác L1 giữa hai vectơ liên tiếp trong E6 tại $d=1$}
-\label{tab:e6}
-\begin{tabular}{rrrr}
-\toprule
-Bước & $d$ & Sai khác $\|x^{(k)}-x^{(k-1)}\|_1$ & Tổng khối lượng\\
-\midrule
-$1$ & $1$ & $0.333333$ & $1.000000$\\
-$5$ & $1$ & $0.110811$ & $1.000000$\\
-$10$ & $1$ & $0.058484$ & $1.000000$\\
-$15$ & $1$ & $0.046014$ & $1.000000$\\
-$20$ & $1$ & $0.043675$ & $1.000000$\\
-\bottomrule
-\end{tabular}
-\end{table}
-
-Tệp kết quả lưu đầy đủ 20 giá trị sai khác liên tiếp trong
-\texttt{e6\_d1\_periodicity.csv}. Tổng khối lượng xác suất duy trì xấp xỉ bằng
-\(1\) tại mọi bước; do đó, lượng xác suất không bị giảm qua phép lặp. Tuy
-nhiên, sai khác \(L_1\) vẫn khác \(0\) và giảm chậm trong giai đoạn quan sát:
-khoảng cách tại bước 1 là \(0.333333\), tại bước 10 là \(0.058484\), tại bước
-20 chỉ còn \(0.043675\). Việc sai khác giảm không chứng minh rằng mọi thành
-phần đều hội tụ tới một vector dừng, vì đồ thị có lớp đóng hai nút với cạnh
-\(3\rightleftharpoons4\) tạo hành vi luân phiên.
-
-Ở lớp đóng \((3,4)\), mỗi nút chỉ liên kết đến nút còn lại. Khi xác suất đã
-đi vào lớp này, trạng thái có thể chuyển giữa hai vector hai chiều thay phiên
-theo chu kỳ 2. Thành phần chu kỳ còn làm vectơ toàn đồ thị phụ thuộc vào vị trí
-bước lặp; do đó giá trị sai khác $L_1$ có thể dao động và không đi về $0$
-trong quan sát hữu hạn. Kết quả này minh họa lý do $d<1$ thường được chọn:
-thành phần teleport làm mất tính chu kỳ mạnh, đưa ma trận Google về trạng thái
-dễ hội tụ hơn.
-
-Kết quả E6 không được dùng để khẳng định vector PageRank tại $d=1$ hoặc suy ra
-sai khác tới trạng thái giới hạn. Tệp CSV chỉ mô tả vệt 20 bước đầu của phép
-lặp; xác nhận tính tuần hoàn hay vector giới hạn cần phân tích riêng phổ của
-ma trận hoặc các bước lặp đủ dài kèm kiểm chứng không phụ thuộc quan sát hữu
-hạn.
-
-\section{Khả năng mở rộng trên đồ thị tổng hợp (E7)}
-\reportnote{TV1 viết; TV4 biên tập.}{Kích thước, số cạnh, nút treo, CSR, vòng lặp, thời gian và seed.}
-Thí nghiệm E7 khảo sát ảnh hưởng của quy mô đồ thị lên chi phí lưu trữ và
-thời gian thực hiện Power Iteration. Bốn đồ thị preferential-attachment (PA)
-có \(500\), \(2\,000\), \(10\,000\) và \(50\,000\) nút được sinh với seed
-\(29\), cùng cấu hình ba cạnh mới trên mỗi nút theo tham số mặc định của bộ
-sinh. Với mỗi đồ thị, Power Iteration bắt đầu từ phân phối đều, dùng damping
-\(d=0.85\), tolerance \(10^{-8}\) và giới hạn tối đa 200 vòng lặp. Thời gian
-được đo riêng cho lời gọi Power Iteration; bước sinh đồ thị diễn ra trước khi
-bắt đầu bấm giờ. Dung lượng CSR được tính từ bộ nhớ của ba mảng lưu trữ ma trận
-(\texttt{data}, \texttt{indices}, \texttt{indptr}), không bao gồm toàn bộ chi
-phí phụ trợ của đối tượng Python.
-
-\begin{table}[htbp]
-\centering
-\caption{Quy mô đồ thị và kết quả Power Iteration trong E7}
-\label{tab:e7}
-\begin{tabular}{rrrrrrr}
-\toprule
-Nút & Cạnh & Nút treo & CSR (byte) & Vòng lặp & Hội tụ & Thời gian (giây)\\
-\midrule
-500 & 1\,491 & 1 & 19\,896 & 37 & Có & 0.000963\\
-2\,000 & 5\,991 & 1 & 79\,896 & 40 & Có & 0.001617\\
-10\,000 & 29\,991 & 1 & 399\,896 & 45 & Có & 0.007161\\
-50\,000 & 149\,991 & 1 & 1\,999\,896 & 49 & Có & 0.057066\\
-\bottomrule
-\end{tabular}
-\end{table}
-
-Kết quả cho thấy cả bốn lần chạy đều đạt tiêu chí dừng trước giới hạn 200
-vòng lặp. Khi số nút tăng 100 lần, từ \(500\) lên \(50\,000\), số cạnh tăng
-từ \(1\,491\) lên \(149\,991\), còn dung lượng các mảng CSR tăng từ
-\(19\,896\) lên \(1\,999\,896\) byte, cũng xấp xỉ 100 lần. Đây là xu hướng
-phù hợp với cách lưu trữ thưa: trong cấu hình PA này, số cạnh tăng gần tuyến
-tính theo số nút, thay vì phải lưu \(n^2\) phần tử như ma trận đặc. Số nút
-treo được ghi nhận là một ở cả bốn kích thước; do đó, tỷ lệ nút treo giảm khi
-quy mô đồ thị tăng, dù thí nghiệm không khảo sát riêng ảnh hưởng của tỷ lệ nút
-treo đến hội tụ.
-
-Số vòng lặp tăng từ \(37\) lên \(49\) khi quy mô tăng, nhưng vẫn ở cùng bậc
-độ lớn trong các trường hợp đã đo. Thời gian thực hiện tương ứng tăng từ
-khoảng \(9.63\times10^{-4}\) giây lên \(5.71\times10^{-2}\) giây. Kết quả này
-cho thấy tổng chi phí tính toán tăng theo quy mô dù số vòng lặp chỉ tăng vừa
-phải; trong mỗi vòng, phép nhân ma trận thưa vẫn phải xử lý dữ liệu liên quan
-đến nút và cạnh. Tuy nhiên, mỗi kích thước chỉ được đo một lần, thời gian nhỏ
-có thể chịu ảnh hưởng đáng kể bởi nhiễu hệ thống, và không có thông tin cấu
-hình phần cứng kèm theo. Vì vậy, các số thời gian chỉ có giá trị mô tả cho lần
-chạy này, chưa đủ để khẳng định quy luật độ phức tạp hay so sánh hiệu năng
-tổng quát. Muốn đưa ra kết luận chắc chắn hơn cần lặp nhiều lần trên cùng môi
-trường, báo cáo thống kê thời gian và tách riêng chi phí sinh đồ thị với chi
-phí tính PageRank.
+Các kết quả E5--E7 được trình bày tại Phụ lục~\ref{app:supplementary-results}.
 
 \section{Dữ liệu SNAP (E8)}
-\reportnote{TV1 viết; TV4 biên tập.}{Trạng thái từng bộ dữ liệu, nguồn, thống kê đồ thị và kết quả chạy; nêu rõ khi dữ liệu chưa có.}
 Thí nghiệm E8 được thiết kế để kiểm tra khả năng nạp dữ liệu đồ thị có quy mô
 lớn từ các bộ SNAP đặt sẵn tại thư mục cục bộ \texttt{data/}. Bốn tệp được
-hỗ trợ gồm Wiki-Vote, web-Stanford, web-NotreDame và web-Google. Các tệp nén
+hỗ trợ gồm Wiki-Vote, web-Stanford, web-NotreDame và web-Google
+\cite{snap}. Các tệp nén
 \texttt{.gz} được đọc trực tiếp theo định dạng edge-list: mỗi dòng dữ liệu
 cung cấp nút nguồn và nút đích, còn các dòng chú thích bắt đầu bằng ký tự
 \texttt{\#} được bỏ qua. Sau khi đọc, các cạnh được chuẩn hóa và loại trùng
@@ -408,14 +224,32 @@ trước khi chuyển thành cấu trúc đồ thị CSR dùng chung với nhữ
 khác. Với từng đồ thị nạp thành công, chương trình chạy Power Iteration với
 damping \(d=0.85\), tolerance \(10^{-8}\) và tối đa 200 vòng lặp.
 
-Trong lần chạy hiện được lưu, các tệp SNAP chưa có sẵn tại thư mục dữ liệu nên
-chương trình chưa nạp được đồ thị và chưa tạo ra thống kê hoặc kết quả
-PageRank để phân tích. Vì vậy, E8 mới mô tả quy trình hỗ trợ dữ liệu SNAP;
-chưa thể kết luận về hội tụ hay hiệu năng trên các mạng thực. Cần cung cấp
-các tệp dữ liệu và chạy lại thí nghiệm trước khi báo cáo kết quả thực nghiệm.
+Trong lần chạy mới nhất, cả bốn bộ dữ liệu đều được nạp và hội tụ trước giới
+hạn 200 vòng lặp. Bảng~\ref{tab:e8} trình bày quy mô đồ thị, dung lượng mảng
+CSR và số vòng lặp ghi trong \texttt{e8\_snap.csv}.
+
+\begin{table}[htbp]
+\centering
+\caption{Kết quả nạp và chạy PageRank trên các bộ dữ liệu SNAP (E8)}
+\label{tab:e8}
+\small
+\begin{tabular}{lrrrrc}
+\toprule
+Bộ dữ liệu & Nút & Cạnh & CSR (byte) & Vòng lặp & Hội tụ\\
+\midrule
+Wiki-Vote & 7\,115 & 103\,689 & 1\,272\,732 & 23 & Có\\
+web-Stanford & 281\,903 & 2\,312\,497 & 28\,877\,580 & 91 & Có\\
+web-NotreDame & 325\,729 & 1\,497\,134 & 19\,268\,528 & 84 & Có\\
+web-Google & 875\,713 & 5\,105\,039 & 64\,763\,324 & 90 & Có\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Các kết quả này xác nhận chương trình đã nạp và tính được PageRank trên bốn
+bộ dữ liệu trong cấu hình đã thử. E8 không đo thời gian chạy; do đó, bảng
+không cung cấp căn cứ để so sánh hiệu năng thời gian giữa các mạng.
 
 \section{Độ ổn định thứ hạng theo damping (E9)}
-\reportnote{TV4 viết và biên tập; TV3 xác nhận định nghĩa Spearman/Kendall/Top-k/$L_1$.}{Xu hướng ổn định thứ hạng, sai khác xác suất và giới hạn tổng quát hóa.}
 Thí nghiệm E9 đánh giá mức độ thay đổi của vector xác suất và thứ hạng nút khi
 thay đổi hệ số damping $d \in \{0.50, 0.70, 0.85, 0.95\}$ trên đồ thị PA gồm
 $2\,000$ nút (seed 31). Toàn bộ các vector đều được tính với cùng tiêu chuẩn
@@ -434,8 +268,9 @@ trong \texttt{e9\_ranking\_metrics.csv}.
   quan hạng duy trì ở mức cao và nhóm nút dẫn đầu không thay đổi trong các
   cấu hình đã thử.
   \item \textbf{Kiểm chứng tại mốc tham chiếu:} Kết quả tại $d = 0.85$ được
-  dùng làm mốc so sánh với cùng tiêu chuẩn dừng; vì vậy các thước đo tương
-  quan và khoảng cách tại mốc này thể hiện tính nhất quán của phép đối chiếu.
+  dùng làm mốc so sánh với cùng tiêu chuẩn dừng. Tại mốc này, Spearman và
+  Kendall đều bằng $1$, Top-10 overlap bằng $10$, và khoảng cách $L_1$ bằng
+  $0$, như kỳ vọng khi so sánh vector tham chiếu với chính nó.
   \item \textbf{Giới hạn tổng quát hóa:} Kết quả này phản ánh đặc trưng phân bố
   bậc lệch (skewed degree distribution) của đồ thị Preferential Attachment
   ($n = 2\,000$, seed 31), nơi các hub có bậc vào vượt trội có thể giữ vị trí

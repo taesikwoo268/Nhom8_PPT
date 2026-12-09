@@ -1,8 +1,6 @@
 \chapter{Phương pháp và thiết kế thực nghiệm}
-\reportnote{TV4 viết và biên tập; TV1–TV3 cung cấp, kiểm tra phương pháp thuộc module của mình.}{Dữ liệu, biểu diễn, cấu hình E1–E9, cách đo và các giới hạn ảnh hưởng khả năng so sánh.}
 
 \section{Biểu diễn dữ liệu}
-\reportnote{TV1 viết; TV4 biên tập; TV2 và TV3 kiểm tra mức phù hợp với thuật toán và thí nghiệm.}{Nguồn/định dạng cạnh, quy ước đồ thị, CSR, loại cạnh lặp và seed của dữ liệu tổng hợp.}
 Đồ thị có hướng được biểu diễn bằng danh sách cạnh có thứ tự \((u,v)\), trong
 đó \(u\) là nút nguồn và \(v\) là nút đích. Dữ liệu đầu vào hỗ trợ tệp CSV
 hai cột, danh sách cạnh kiểu SNAP ở dạng văn bản hoặc nén \texttt{.gz}, cùng
@@ -31,120 +29,148 @@ khi tệp đã có trong thư mục \texttt{data/} và không tự tải từ In
 thiếu tệp, thí nghiệm ghi trạng thái \texttt{not downloaded}.
 
 \section{Các phép đo}
-\reportnote{TV4 viết và biên tập; TV1–TV3 xác nhận tham số và đầu ra thí nghiệm được phân công.}{Mục tiêu từng E1–E9, dữ liệu, tham số, đầu ra và tiêu chí đo.}
-Toàn bộ chín thí nghiệm được điều phối tuần tự qua \texttt{run\_all.py}, ghi bảng
-kết quả CSV vào \texttt{results/tables/} và biểu đồ PNG vào
-\texttt{results/figures/}. Bảng~\ref{tab:experiment-map} tổng hợp mục tiêu, dữ
-liệu, tham số, đầu ra và tiêu chí đo của từng thí nghiệm E1--E9.
+Toàn bộ chín thí nghiệm được điều phối tuần tự qua \texttt{run\_all.py}; kết quả
+CSV được lưu tại \texttt{results/tables/} và biểu đồ PNG tại
+\texttt{results/figures/}. Bảng~\ref{tab:experiment-map} tóm tắt thiết kế và
+đầu ra của toàn bộ E1--E9. Các thí nghiệm E5--E7 được đưa xuống
+Phụ lục~\ref{app:supplementary-results}; bảng này vẫn liệt kê chúng để cho
+thấy đầy đủ phạm vi thực nghiệm.
 
-\begin{table}[htbp]
-\centering
-\caption{Tóm tắt cấu hình thí nghiệm theo mã nguồn}
-\label{tab:experiment-map}
-\scriptsize
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{lp{0.18\textwidth}p{0.17\textwidth}p{0.16\textwidth}p{0.17\textwidth}p{0.22\textwidth}}
+\clearpage
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{p{0.06\textwidth}p{0.48\textwidth}p{0.38\textwidth}}
+\caption{Tóm tắt thiết kế và tiêu chí đánh giá các thí nghiệm E1--E9}
+\label{tab:experiment-map}\\
 \toprule
-Mã & Mục tiêu & Dữ liệu & Tham số chính & Đầu ra & Tiêu chí đo\\
+Mã & Thiết kế thí nghiệm & Đầu ra và tiêu chí đánh giá\\
 \midrule
-E1 &
-Đối chiếu Power Iteration với nghiệm trị riêng &
-Đồ thị biên 6 nút (1 nút treo, bẫy 2 nút) &
-$d = 0.85$, $\varepsilon = 10^{-12}$, \texttt{max\_iter} $= 2000$ &
-\texttt{e1\_reference.csv} &
-Giá trị PageRank từng nút và sai số tuyệt đối (CSV); tổng sai khác $L_1$ so với nghiệm trị riêng được in trong thông báo chạy.\\
+\endfirsthead
+\multicolumn{3}{c}{\tablename~\thetable\ (tiếp theo)}\\
+\toprule
+Mã & Thiết kế thí nghiệm & Đầu ra và tiêu chí đánh giá\\
 \midrule
-E2 &
-Khảo sát ảnh hưởng của damping đến tốc độ hội tụ &
-PA ($n = 2\,000$, seed 7) &
-$d \in \{0.5, 0.7, 0.85, 0.95\}$, $\varepsilon = 10^{-8}$, \texttt{max\_iter} $= 100$ &
-\texttt{e2\_convergence.csv}, \texttt{e2\_convergence.png} &
-Số vòng lặp hội tụ và đường cong sai khác $L_1$ theo bước lặp, với hai vector khởi tạo \texttt{uniform} và \texttt{one\_hot\_0}.\\
+\endhead
 \midrule
-E3 &
-So sánh chi phí lưu trữ, thời gian và độ lệch giữa dense và CSR &
-PA ($n \in \{100, 500, 1\,000\}$, seed 17) &
-$d = 0.85$, cố định 10 bước (\texttt{tol} $= 1\text{e-}30$ ở CSR) &
-\texttt{e3\_sparse\_dense.csv} &
-Dung lượng dense và CSR (byte); thời gian dựng ma trận dense kèm 10 bước lặp, thời gian Power Iteration 10 bước trên CSR và sai khác $L_1$.\\
-\midrule
-E4 &
-So sánh các bộ giải hệ tuyến tính và kiểm chứng trường hợp có nút treo &
-\texttt{PA-2000} (seed 19), \texttt{Bow-tie-800} (4 cụm $\times$ 200), \texttt{PA-2000-dangling}, \texttt{Six-node-dangling} &
-Jacobi, Gauss--Seidel, GMRES; $d = 0.85$, $\varepsilon = 10^{-9}$, \texttt{max\_iter} $= 1000$ &
-\texttt{e4\_solvers.csv} &
-Số vòng lặp, trạng thái hội tụ, residual $L_1$, sai khác $L_1$ so với Power Iteration ($\varepsilon = 10^{-12}$) và thời gian lặp\\
-\midrule
-E5 &
-Đánh giá ảnh hưởng của độ chính xác dấu phẩy động &
-PA ($n = 2\,000$, seed 23) &
-\texttt{float32} ($\varepsilon = 10^{-7}$), mốc \texttt{float64} ($\varepsilon = 10^{-12}$) &
-\texttt{e5\_precision.csv} &
-Số vòng lặp, trạng thái hội tụ, tổng xác suất và sai khác $L_1$ so với mốc \texttt{float64}.\\
-\midrule
-E6 &
-Minh họa nút treo, bẫy nhện và hành vi tuần hoàn khi tắt teleportation &
-Đồ thị biên 6 nút &
-$d = 0.85$ ($\varepsilon = 10^{-10}$) đối chiếu $d = 1.0$ (20 bước) &
-\texttt{e6\_d1\_periodicity.csv} &
-CSV: tổng khối lượng xác suất và sai khác bước $L_1$ qua 20 bước ở $d = 1$; $d = 0.85$: số vòng lặp và trạng thái hội tụ được in trong thông báo chạy.\\
-\midrule
-E7 &
-Đo khả năng mở rộng của Power Iteration trên CSR &
-PA ($n \in \{500, 2\,000, 10\,000, 50\,000\}$, seed 29) &
-$d = 0.85$, $\varepsilon = 10^{-8}$, \texttt{max\_iter} $= 200$ &
-\texttt{e7\_scaling.csv} &
-Số cạnh, số nút treo, CSR (byte), số vòng lặp và thời gian\\
-\midrule
-E8 &
-Thống kê và kiểm nghiệm trên mạng thực tế SNAP &
-4 bộ SNAP trong \texttt{data/}: \texttt{Wiki-Vote}, \texttt{web-Stanford}, \texttt{web-NotreDame}, \texttt{web-Google} &
-$d = 0.85$, $\varepsilon = 10^{-8}$, \texttt{max\_iter} $= 200$ &
-\texttt{e8\_snap.csv} &
-Nếu tệp có sẵn: số nút, số cạnh, dung lượng CSR, số vòng lặp và trạng thái hội tụ; nếu không, trạng thái \texttt{not downloaded}.\\
-\midrule
-E9 &
-Đánh giá độ ổn định thứ hạng khi thay đổi damping &
-PA ($n = 2\,000$, seed 31) &
-Mốc $d = 0.85$ so với $d \in \{0.5, 0.7, 0.85, 0.95\}$ cùng $\varepsilon = 10^{-10}$ &
-\texttt{e9\_ranking\_metrics.csv} &
-Spearman $\rho$, Kendall $\tau$, Top-10 overlap và khoảng cách $L_1$\\
+\multicolumn{3}{r}{\textit{Còn tiếp ở trang sau}}\\
+\endfoot
 \bottomrule
-\end{tabular}
-\end{table}
+\endlastfoot
+E1 &
+\textbf{Mục tiêu:} Đối chiếu Power Iteration với nghiệm trị riêng.\newline
+\textbf{Dữ liệu, tham số:} Đồ thị biên 6 nút (1 nút treo, chu trình 2 nút);
+$d=0.85$, $\varepsilon=10^{-12}$, \texttt{max\_iter}=2000. &
+\texttt{e1\_reference.csv}.\newline
+\textbf{Chỉ tiêu:} PageRank từng nút, sai số tuyệt đối và sai khác $L_1$ với
+nghiệm trị riêng.\\
+\addlinespace
+E2 &
+\textbf{Mục tiêu:} Khảo sát ảnh hưởng của damping đến hội tụ.\newline
+\textbf{Dữ liệu, tham số:} PA ($n=2000$, seed 7); $d\in\{0.5,0.7,0.85,0.95\}$,
+$\varepsilon=10^{-8}$, tối đa 100 vòng; hai khởi tạo \texttt{uniform} và
+\texttt{one\_hot\_0}. &
+\texttt{e2\_convergence.csv}, \texttt{e2\_convergence.png}.\newline
+\textbf{Chỉ tiêu:} Số vòng hội tụ, sai khác bước cuối và đường cong sai khác
+$L_1$.\\
+\addlinespace
+E3 &
+\textbf{Mục tiêu:} So sánh bộ nhớ, thời gian và sai khác giữa dense và CSR.\newline
+\textbf{Dữ liệu, tham số:} PA ($n\in\{100,500,1000,2000,5000\}$, seed 17);
+$d=0.85$; thực hiện 10 bước từ cùng vector khởi tạo đều. &
+\texttt{e3\_sparse\_dense.csv}.\newline
+\textbf{Chỉ tiêu:} Dung lượng dense/CSR; thời gian dựng dense đo riêng, thời
+gian 10 bước nhân ở mỗi biểu diễn; sai khác $L_1$.\\
+\addlinespace
+E4 &
+\textbf{Mục tiêu:} So sánh bộ giải hệ tuyến tính, gồm trường hợp có nút treo.\newline
+\textbf{Dữ liệu, tham số:} PA-2000 (seed 19), Bow-tie-800 (4 cụm $\times$ 200),
+PA-2000-dangling (201 nút treo) và Six-node-dangling; Jacobi, Gauss--Seidel,
+GMRES; $d=0.85$,
+$\varepsilon=10^{-9}$, tối đa 1000 vòng. &
+\texttt{e4\_solvers.csv}.\newline
+\textbf{Chỉ tiêu:} Số vòng, hội tụ, residual và sai khác $L_1$ so với Power
+Iteration ($\varepsilon=10^{-12}$); thời gian qua 5 lượt sau warmup.\\
+\addlinespace
+E5 &
+\textbf{Mục tiêu:} Đánh giá ảnh hưởng của độ chính xác số học và chuẩn hóa.\newline
+\textbf{Dữ liệu, tham số:} PA ($n=2000$, seed 23), CSR, $d=0.85$; \texttt{float32}
+và \texttt{float64}, tolerance từ $10^{-4}$ đến $10^{-7}$. &
+\texttt{e5\_precision.csv}, \texttt{e5\_normalization.csv}.\newline
+\textbf{Chỉ tiêu:} Số vòng, sai khác với mốc \texttt{float64} ($\varepsilon=10^{-12}$),
+thời gian; độ lệch tổng xác suất sau 1000 bước có/không chuẩn hóa.\\
+\addlinespace
+E6 &
+\textbf{Mục tiêu:} Quan sát hành vi lặp khi tắt teleportation.\newline
+\textbf{Dữ liệu, tham số:} Đồ thị biên 6 nút có nút treo và chu kỳ 2; $d=1$,
+khởi tạo đều, 20 bước. &
+\texttt{e6\_d1\_periodicity.csv}.\newline
+\textbf{Chỉ tiêu:} Sai khác $L_1$ giữa các bước và tổng khối lượng xác suất.\\
+\addlinespace
+E7 &
+\textbf{Mục tiêu:} Khảo sát khả năng mở rộng theo kích thước đồ thị.\newline
+\textbf{Dữ liệu, tham số:} PA ($n\in\{500,2000,10000,50000\}$, seed 29),
+$d=0.85$, $\varepsilon=10^{-8}$, tối đa 200 vòng. &
+\texttt{e7\_scaling.csv}.\newline
+\textbf{Chỉ tiêu:} Số nút/cạnh, nút treo, dung lượng CSR, số vòng, hội tụ và
+thời gian chạy Power Iteration.\\
+\addlinespace
+E8 &
+\textbf{Mục tiêu:} Kiểm nghiệm trên các mạng thực tế SNAP.\newline
+\textbf{Dữ liệu, tham số:} Wiki-Vote, web-Stanford, web-NotreDame và web-Google;
+$d=0.85$, $\varepsilon=10^{-8}$, tối đa 200 vòng. &
+\texttt{e8\_snap.csv}.\newline
+\textbf{Chỉ tiêu:} Trạng thái nạp, số nút, số cạnh, dung lượng CSR, số vòng và
+trạng thái hội tụ.\\
+\addlinespace
+E9 &
+\textbf{Mục tiêu:} Đánh giá độ ổn định thứ hạng khi thay đổi damping.\newline
+\textbf{Dữ liệu, tham số:} PA ($n=2000$, seed 31); so sánh mốc $d=0.85$ với
+$d\in\{0.5,0.7,0.85,0.95\}$, cùng $\varepsilon=10^{-10}$. &
+\texttt{e9\_ranking\_metrics.csv}.\newline
+\textbf{Chỉ tiêu:} Spearman $\rho$, Kendall $\tau$, Top-10 overlap và khoảng
+cách $L_1$.\\
+\end{longtable}
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1}
+\normalsize
 
-\section{Điều kiện so sánh và giới hạn đo}
-\reportnote{TV4 viết và biên tập; các chủ thí nghiệm xác nhận cách diễn giải phép đo của mình.}{Tính công bằng của so sánh, số lần lặp, chi phí được tính giờ, môi trường và những giới hạn cần công bố.}
-Điều kiện so sánh được giữ cố định trong phạm vi từng thí nghiệm, không mặc
-nhiên tương đương giữa các thí nghiệm khác nhau. E2, E3 và E9 dùng đồ thị PA
-được sinh với seed cố định lần lượt là $7$, $17$ và $31$; trong mỗi phép so
-sánh, cùng đồ thị được dùng cho các nhánh đối chiếu. Cụ thể, E3 so sánh hai
-biểu diễn trên cùng đồ thị và cùng 10 bước lặp, còn E9 giữ nguyên đồ thị và
-tolerance khi thay đổi damping. Trong E4, ba bộ giải được chạy trên cùng từng
-đồ thị với cùng damping, ngưỡng residual và số vòng lặp tối đa. E7 giữ seed,
-cấu hình bộ sinh, thuật toán, damping và tolerance giữa các kích thước để khảo
-sát xu hướng theo quy mô.
-Ngược lại, E5 dùng tolerance khác nhau cho \texttt{float32} và
-\texttt{float64}; vì vậy số vòng lặp của hai kiểu dữ liệu không phải là phép
-đối chiếu hiệu năng ở cùng mức sai số. Kết quả giữa các thí nghiệm cũng không
-nên so sánh trực tiếp nếu khác dữ liệu, seed hoặc tiêu chí dừng.
+\section{Quy trình đo và giới hạn so sánh}
+Trong mỗi thí nghiệm, các nhánh được đối chiếu trên cùng dữ liệu và tham số
+nếu thiết kế cho phép: E2 thay đổi damping và vector khởi tạo trên cùng đồ thị
+PA (seed 7); E3 so sánh dense với CSR trên cùng đồ thị, vector khởi tạo và 10
+bước nhân; E4 chạy ba bộ giải trên cùng từng đồ thị; E5 giữ nguyên đồ thị và
+so sánh hai kiểu số học ở cùng tolerance; E9 thay đổi damping trên cùng đồ
+thị PA (seed 31) và giữ tolerance cố định. Do dữ liệu, seed, tiêu chí dừng và
+phạm vi bấm giờ khác nhau, không so sánh trực tiếp thời gian giữa các thí
+nghiệm.
 
-Thời gian được đo bằng đồng hồ đơn điệu \texttt{time.perf\_counter}. E3 và E7
-ghi một lần chạy cho mỗi cấu hình; E4 thực hiện một lượt khởi động trước, sau
-đó đo năm lượt và lưu trung vị, trung bình cùng độ lệch chuẩn. Ở E3, khoảng
-thời gian của nhánh dense bao gồm dựng ma trận Google đặc và 10 bước lặp,
-trong khi nhánh CSR tính thời gian cho lời gọi Power Iteration 10 bước. Do
-phạm vi thao tác được tính giờ không hoàn toàn giống nhau, thời gian E3 không
-thể được hiểu là so sánh riêng tốc độ phép nhân ma trận. Ở E7, thời gian tạo
-đồ thị nằm ngoài khoảng đo; ở E4, việc tạo đồ thị và tính nghiệm tham chiếu
-cũng diễn ra trước khi đo các bộ giải. Dung lượng dense và CSR trong E3, cũng
-như dung lượng CSR ở các phép đo khác, là kích thước các mảng biểu diễn ma
-trận, không phải mức sử dụng bộ nhớ cực đại của toàn tiến trình.
+Thời gian được đo bằng \texttt{time.perf\_counter}. E3 và E5 có một lượt khởi
+động rồi 15 lượt đo cho mỗi cấu hình; báo cáo trung vị thời gian. Ở E3, phép
+đo chỉ gồm 10 bước nhân từ cùng vector đều, không chuẩn hóa và không kiểm tra
+hội tụ; ma trận dense được tạo trước, còn thời gian dựng được đo riêng. Ở E5,
+ma trận được chuyển kiểu trước khi bấm giờ; ngoài phép đo thời gian của Power
+Iteration, thí nghiệm khảo sát riêng độ lệch tổng xác suất qua 1000 bước có
+và không chuẩn hóa. E4 có một lượt khởi động và năm lượt đo, lưu trung vị,
+trung bình cùng độ lệch chuẩn; thời gian tạo đồ thị và nghiệm tham chiếu không
+nằm trong vùng đo. E7 chỉ có một lượt đo mỗi kích thước, tính riêng thời gian
+gọi Power Iteration sau khi sinh đồ thị. E1, E2, E6, E8 và E9 không dùng để
+so sánh thời gian chạy; riêng E8 không đo thời gian.
 
-Các phép đo thời gian chưa ghi nhận cấu hình phần cứng, tải hệ thống hay phân
-bố thời gian qua nhiều phiên chạy. Vì vậy, một lần đo ở E3 và E7 có thể chịu
-ảnh hưởng đáng kể của nhiễu; số lượt lặp của E4 cũng chỉ cung cấp thống kê
-trên số mẫu nhỏ. Các bộ dữ liệu SNAP chỉ được thử khi tệp có sẵn tại máy và
-E8 không đo thời gian chạy. Nhìn chung, kết quả dùng để mô tả các cấu hình đã
-thử, không phải benchmark có kiểm soát đầy đủ và không đủ cơ sở để khái quát
-hiệu năng cho mọi đồ thị hoặc môi trường thực thi.
+Điều kiện dừng trong E4 không hoàn toàn đồng nhất: Jacobi và Gauss--Seidel
+kiểm tra residual tuyệt đối theo chuẩn $L_1$, còn GMRES dùng tiêu chuẩn dừng
+nội bộ theo residual tương đối $L_2$ rồi kiểm tra residual $L_1$ ở nghiệm
+cuối. Vì vậy, số vòng và thời gian GMRES được hiểu theo cách cài đặt đã dùng,
+không phải phép so sánh với cùng một tiêu chuẩn dừng. Trong E6, $d=1$ được
+khảo sát bằng một vệt cố định 20 bước để minh họa hành vi lặp; đây không phải
+thí nghiệm hội tụ PageRank tiêu chuẩn. Dung lượng CSR/Dense được tính từ các
+mảng lưu trữ ma trận, không đại diện cho mức dùng bộ nhớ cực đại của toàn tiến
+trình.
+
+Cấu hình đo được lưu tại \texttt{results/tables/environment.csv}: Intel Core
+i5-1235U, Windows 11, Python 3.13.13, NumPy 2.3.5 và SciPy 1.16.3, với 15.69
+GiB RAM. Tất cả phép đo thời gian được thực hiện trên một máy; báo cáo không
+ghi nhận tải hệ thống hoặc biến thiên giữa các phiên chạy. E7 chỉ đo một lần
+mỗi cấu hình, còn các bộ SNAP trong E8 chỉ được chạy nếu dữ liệu đã có sẵn tại
+máy và không được đo thời gian. Vì vậy, số liệu thời gian chỉ mô tả các cấu
+hình đã thử, không đủ để khái quát hiệu năng cho mọi đồ thị hay môi trường.

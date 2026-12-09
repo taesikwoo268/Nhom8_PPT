@@ -1,15 +1,39 @@
 \begin{abstract}
-\reportnote{TV4 viết và biên tập; các thành viên rà soát kết quả mình bàn giao.}{Mục tiêu, phương pháp, kết quả nổi bật đã đo và giới hạn chính; không đưa số liệu chưa chạy.}
-PageRank mô hình hóa mức độ quan trọng tương đối của các nút trong một đồ thị có
-hướng thông qua phân phối dừng của một quá trình ngẫu nhiên. Báo cáo khảo sát
-cách xây dựng toán tử Google, xử lý nút treo và tính vector PageRank bằng phương
-pháp lũy thừa; đồng thời đối chiếu với nghiệm trị riêng trên đồ thị nhỏ và khảo
-sát một số yếu tố ảnh hưởng đến tính toán.
+Báo cáo trình bày cơ sở toán học của thuật toán PageRank thông qua phân phối
+dừng của quá trình ngẫu nhiên, toán tử Google và cách xử lý nút treo, đồng thời
+xây dựng và kiểm chứng chương trình tính PageRank trên biểu diễn ma trận thưa
+nén theo hàng (CSR). Hệ thống thực nghiệm đánh giá độ chính xác của phương pháp
+lũy thừa (Power Iteration), tác động của hệ số giảm chấn (\textit{damping}) và
+vector khởi tạo, hiệu quả bộ nhớ và chi phí tính toán giữa biểu diễn đặc
+(\textit{dense}) và CSR, tính tương đương nghiệm của các bộ giải hệ tuyến tính
+(\texttt{Jacobi}, \texttt{Gauss-Seidel}, \texttt{GMRES}), ảnh hưởng của độ
+chính xác dấu phẩy động (\texttt{float32} so với \texttt{float64}), khả năng
+chạy trên các đồ thị thực tế từ kho SNAP, cùng độ ổn định thứ hạng khi thay
+đổi hệ số damping.
 
-Các thí nghiệm hiện có gồm so sánh dense/CSR, các bộ giải hệ tuyến tính, độ
-chính xác số học, khả năng mở rộng trên đồ thị tổng hợp và độ ổn định thứ hạng
-khi thay đổi hệ số damping. Kết quả được trình bày từ các tệp CSV sinh bởi mã
-nguồn của dự án. Đây là bản thảo ban đầu: các đồ thị E4 hiện không có nút treo,
-do đó hệ tuyến tính trong thí nghiệm phù hợp với mô hình được trình bày; các
-phép đo thời gian chưa kèm thông tin cấu hình máy hay thống kê lặp.
+Trên đồ thị sáu nút kiểm thử, nghiệm Power Iteration khớp sát với nghiệm trị
+riêng tham chiếu với sai khác chuẩn $L_1$ khoảng $4.30\times10^{-13}$. Khi hệ số
+damping tăng từ $0.50$ lên $0.95$ trên đồ thị tổng hợp Preferential Attachment
+(PA) $2\,000$ nút, số vòng lặp hội tụ tăng từ $21$ lên $75$ vòng (tùy theo
+vector khởi tạo). So sánh biểu diễn CSR và ma trận đặc trên đồ thị PA cho thấy
+ở quy mô $5\,000$ nút, dung lượng lưu trữ của CSR nhỏ hơn ma trận đặc khoảng
+$1\,000$ lần; thời gian trung vị cho 10 bước nhân là $0.969$~ms với CSR và
+$135.8$~ms với dense, còn thời gian dựng ma trận dense được đo riêng. Sai khác
+chuẩn $L_1$ sau 10 bước không vượt quá $4.3\times10^{-15}$. Cả ba bộ giải hệ
+tuyến tính đều hội tụ trên bốn cấu hình
+đồ thị có và không có nút treo, với sai khác chuẩn $L_1$ lớn nhất so với Power
+Iteration khoảng $8.49\times10^{-9}$. Ở khảo sát độ chính xác số học,
+\texttt{float32} có thời gian trung vị cao hơn \texttt{float64} khoảng
+$0.06$--$0.17$~ms trong các cấu hình đã thử; ở tolerance $10^{-7}$, sai khác
+so với nghiệm tham chiếu là $1.58\times10^{-7}$. Trên bốn bộ dữ liệu SNAP
+(từ $7\,115$ đến $875\,713$ nút), chương trình nạp thành công và hội tụ trong
+khoảng $23\text{--}91$ vòng lặp. Ngoài ra,
+trên đồ thị PA được khảo sát khi thay đổi damping, tập Top-10 và mức tương quan
+thứ hạng vẫn giữ ổn định dù khoảng cách chuẩn $L_1$ giữa các vector xác suất đạt
+tới khoảng $0.577$.
+
+Các kết quả thực nghiệm chỉ phản ánh những đồ thị, tham số và môi trường đo cụ
+thể trong báo cáo. E7 chỉ có một lượt đo mỗi kích thước, E8 không đo thời gian,
+và E9 chỉ khảo sát một đồ thị PA. Vì vậy, các nhận định về hiệu năng và độ ổn
+định thứ hạng không nên được suy rộng cho mọi cấu trúc mạng hay điều kiện triển khai.
 \end{abstract}
